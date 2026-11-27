@@ -46,7 +46,7 @@
 
 	var/obj/item/clothing/suit/worn_suit = target.wear_suit
 	if (istype(worn_suit))
-		if((worn_suit.flags_inv & HIDETAIL) && !worn_suit.gets_cropped_on_taurs)
+		if((worn_suit.flags_inv & HIDETAIL_NOVA) && !worn_suit.gets_cropped_on_taurs)
 			return TRUE
 
 		if (worn_suit.flags_inv & HIDETAUR)
