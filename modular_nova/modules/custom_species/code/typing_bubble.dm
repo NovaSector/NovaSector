@@ -60,7 +60,9 @@ GLOBAL_LIST_INIT(selectable_typing_bubbles, list(
 	// which puts them in the "preferences48x48" spritesheet.
 	var/bubble_icon = GLOB.selectable_typing_bubbles[value] || "default"
 	var/datum/universal_icon/bubble = uni_icon(get_bubble_icon_file(bubble_icon), "[bubble_icon]0")
-	return bubble.crop(16, 16, 39, 39).scale(48, 48)
+	bubble.crop(16, 16, 39, 39)
+	bubble.scale(48, 48)
+	return bubble
 
 /datum/preference/choiced/typing_bubble/apply_to_human(mob/living/carbon/human/target, value, datum/preferences/preferences)
 	var/datum/component/typing_bubble_preference/picked = target.GetComponent(/datum/component/typing_bubble_preference)

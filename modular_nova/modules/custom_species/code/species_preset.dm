@@ -145,8 +145,9 @@
 		if(!preset.id)
 			stack_trace("Species preset [preset_type] has no id!")
 			continue
-		if(presets[preset.id])
-			stack_trace("Species preset [preset_type] has a duplicate id ([preset.id]) with [presets[preset.id].type]!")
+		var/datum/species_preset/duplicate = presets[preset.id]
+		if(duplicate)
+			stack_trace("Species preset [preset_type] has a duplicate id ([preset.id]) with [duplicate.type]!")
 			continue
 		presets[preset.id] = preset
 	return presets

@@ -21,7 +21,7 @@
 
 /datum/unit_test/selectable_limb_styles/proc/check_limb(obj/item/bodypart/limb_type, style_name)
 	var/obj/item/bodypart/limb = allocate(limb_type)
-	var/icon_file = limb.should_draw_greyscale ? limb.icon_greyscale : limb.icon_static
+	var/icon_file = UNLINT(limb.should_draw_greyscale ? limb.icon_greyscale : limb.icon_static)
 	if(!icon_file)
 		TEST_FAIL("Limb style \"[style_name]\" ([limb_type]) has no icon file.")
 		return
