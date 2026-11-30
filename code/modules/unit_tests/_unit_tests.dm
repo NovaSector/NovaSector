@@ -180,6 +180,7 @@
 #include "dropper.dm"
 #include "dummy_spawn.dm"
 #include "dynamic_ruleset_sanity.dm"
+#include "effective_pressure.dm"
 #include "egg_glands.dm"
 #include "embedding.dm"
 #include "emoting.dm"
@@ -388,6 +389,7 @@
 #include "~nova\liver_nova.dm"
 #include "~nova\neuroware_chips.dm"
 #include "~nova\opposing_force.dm"
+#include "~nova\player_homes.dm"
 #include "~nova\shuttle.dm"
 // NOVA EDIT END
 // END_INCLUDE
