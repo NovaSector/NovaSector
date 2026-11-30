@@ -25,6 +25,7 @@ import {
   type FeatureChoicedServerData,
   FeatureValueInput,
 } from '../preferences/features/base';
+import { getFallbackFeature } from '../preferences/features/fallback_nova'; // NOVA EDIT ADDITION
 import { GENDERS, Gender } from '../preferences/gender';
 import {
   createSetPreference,
@@ -48,7 +49,7 @@ const CLOTHING_SELECTION_MULTIPLIER = 5.2;
 type CharacterControlsProps = {
   handleRotate: (backwards: boolean) => void; // NOVA EDIT CHANGE - Original: handleRotate: () => void;
   handleOpenSpecies: () => void;
-  handleFood: () => void; // NOVA EDIT ADDITION
+  handleFood?: () => void; // NOVA EDIT ADDITION - Optional: the Body Builder has it in its Heritage tab
   gender: Gender;
   setGender: (gender: Gender) => void;
   showGender: boolean;
@@ -56,7 +57,7 @@ type CharacterControlsProps = {
   handleDeleteCharacter: () => void;
 };
 
-function CharacterControls(props: CharacterControlsProps) {
+export function CharacterControls(props: CharacterControlsProps) { // NOVA EDIT CHANGE - Exported for the Body Builder - ORIGINAL: function CharacterControls(props: CharacterControlsProps) {
   return (
     <Stack>
       <Stack.Item>
@@ -100,16 +101,18 @@ function CharacterControls(props: CharacterControlsProps) {
         </Stack.Item>
       )}
       {/* NOVA EDIT ADDITION START */}
-      <Stack.Item>
-        <Button
-          onClick={props.handleFood}
-          fontSize="22px"
-          icon="drumstick-bite"
-          tooltip="Edit Food Preferences"
-          tooltipPosition="top"
-        />
-        {/* NOVA EDIT ADDITION END */}
-      </Stack.Item>
+      {props.handleFood && (
+        <Stack.Item>
+          <Button
+            onClick={props.handleFood}
+            fontSize="22px"
+            icon="drumstick-bite"
+            tooltip="Edit Food Preferences"
+            tooltipPosition="top"
+          />
+        </Stack.Item>
+      )}
+      {/* NOVA EDIT ADDITION END */}
       <Stack.Item>
         <Button
           onClick={props.handleDeleteCharacter}
@@ -286,7 +289,7 @@ type MainFeatureProps = {
   setRandomization: (newSetting: RandomSetting) => void;
 };
 
-function MainFeature(props: MainFeatureProps) {
+export function MainFeature(props: MainFeatureProps) { // NOVA EDIT CHANGE - Exported for the Body Builder - ORIGINAL: function MainFeature(props: MainFeatureProps) {
   const { data } = useBackend<PreferencesMenuData>();
   const {
     catalog,
@@ -364,7 +367,7 @@ function MainFeature(props: MainFeatureProps) {
   );
 }
 
-const createSetRandomization =
+export const createSetRandomization = // NOVA EDIT CHANGE - Exported for the Body Builder - ORIGINAL: const createSetRandomization =
   (preference: string) => (newSetting: RandomSetting) => {
     sendAct('set_random_preference', {
       preference,
@@ -386,6 +389,7 @@ type PreferenceListProps = {
 export function PreferenceList(props: PreferenceListProps) {
   const { act } = useBackend<PreferencesMenuData>();
   const { preferences, randomizations, maxHeight, children } = props;
+  const serverData = useServerPrefs(); // NOVA EDIT ADDITION
 
   return (
     <Stack.Item
@@ -402,7 +406,9 @@ export function PreferenceList(props: PreferenceListProps) {
       <LabeledList>
         {sortPreferences(Object.entries(preferences)).map(
           ([featureId, value]) => {
-            const feature = features[featureId];
+            const feature =
+              features[featureId] ??
+              getFallbackFeature(featureId, value, serverData?.[featureId]); // NOVA EDIT CHANGE - Generic input for preferences with no TSX entry - ORIGINAL: const feature = features[featureId];
             const randomSetting = randomizations[featureId];
 
             if (feature === undefined) {

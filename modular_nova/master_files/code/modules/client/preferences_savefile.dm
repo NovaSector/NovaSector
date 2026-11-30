@@ -92,6 +92,9 @@
 	if(needs_nova_update >= 0)
 		update_character_nova(needs_nova_update, save_data) // needs_nova_update == savefile_version if we need an update (positive integer)
 
+	// After augments and quirks are loaded, since it moves organic limb augments onto the limb choices and adds heritage quirks
+	migrate_to_custom_species(save_data)
+
 
 /// Brings a savefile up to date with modular preferences. Called if savefile_needs_update_nova() returned a value higher than 0
 /datum/preferences/proc/update_character_nova(current_version, list/save_data)

@@ -439,6 +439,8 @@ GLOBAL_LIST_INIT(total_uf_len_by_block, populate_total_uf_len_by_block())
 			override_features[feature] = dna.features[feature]
 		dna.features = override_features
 
+	dna.species.resolve_from_dna(dna)
+
 	if(!dna.species.allow_customizable_dna_features) // for species where we do not want to carry anything like this over
 		dna.mutant_bodyparts = dna.species.get_mutant_bodyparts(dna.features)
 		dna.body_markings = list()

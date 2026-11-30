@@ -18,6 +18,10 @@
 	has_visual = organ_path::visual
 	return ..()
 
+/// Implants share their limb's slot, so they are stored under their own key next to the limb's.
+/datum/augment_item/implant/get_pref_slot()
+	return "[slot] implant"
+
 /datum/augment_item/implant/apply(mob/living/carbon/human/organ_receiver, character_setup = FALSE, datum/preferences/prefs)
 	if(character_setup && !has_visual)
 		return
