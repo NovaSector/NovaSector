@@ -1,0 +1,4 @@
+author: "sqnztb"
+delete-after: True
+changes:
+  - rscadd: "New persistent player housing system, accessible in the Ghost Cafe."
