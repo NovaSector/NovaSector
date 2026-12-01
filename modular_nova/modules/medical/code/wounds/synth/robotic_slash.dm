@@ -766,8 +766,8 @@
 	var/mob/victim_stored = victim
 	adjust_blood_flow(-blood_cauterized)
 	if(blood_flow > minimum_flow)
-        if(!QDELETED(rods))
-            try_treating(rods, user)
+		if(!QDELETED(rods))
+			try_treating(rods, user)
 
 	else if(demotes_to)
 		to_chat(user, span_green("You successfully lower the severity of [user == victim_stored ? "your" : "[victim_stored]'s"] [get_blood_noun()] leaks."))
