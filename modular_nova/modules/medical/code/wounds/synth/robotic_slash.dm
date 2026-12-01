@@ -751,6 +751,7 @@
 
 /// If someone is using either a welder tool or something with welding ability to cauterize this cut - I made this take metal rods
 /datum/wound/slash/flesh/synth/proc/tool_solder(obj/item/stack/rods/rods, obj/item/welder, mob/user)
+	var/self_penalty_mult = (user == victim ? 1.5 : 1) // 50% longer and less effective if you do it to yourself
 	if(!welder.tool_start_check(user, amount = 1)) // welder is off or out of fuel
 		return
 
@@ -764,6 +765,7 @@
 	playsound(user, 'sound/items/handling/surgery/cautery1.ogg', 75, TRUE)
 	if(!welder.use_tool(victim, user, treatment_delay, amount = 1, volume = 50, extra_checks = CALLBACK(src, PROC_REF(still_exists))))
 	var/mob/victim_stored = victim
+	var/blood_cauterized = (0.8 / (self_penalty_mult))
 	adjust_blood_flow(-blood_cauterized)
 	if(blood_flow > minimum_flow)
 		if(!QDELETED(rods))
