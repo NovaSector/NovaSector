@@ -764,6 +764,8 @@
 
 	playsound(user, 'sound/items/handling/surgery/cautery1.ogg', 75, TRUE)
 	if(!welder.use_tool(victim, user, treatment_delay, amount = 1, volume = 50, extra_checks = CALLBACK(src, PROC_REF(still_exists))))
+		return
+	playsound(user, 'sound/items/handling/surgery/cautery2.ogg', 75, TRUE)
 	var/mob/victim_stored = victim
 	var/blood_cauterized = (0.8 / (self_penalty_mult))
 	adjust_blood_flow(-blood_cauterized)
