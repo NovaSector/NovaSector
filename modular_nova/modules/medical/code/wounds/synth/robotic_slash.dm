@@ -759,7 +759,7 @@
 		treatment_delay *= 0.5
 		user.visible_message(span_danger("[user] begins expertly soldering [victim]'s [limb.plaintext_zone] with [welder] and [rods]..."), span_warning("You begin soldering [user == victim ? "your" : "[victim]'s"] [limb.plaintext_zone] with [welder] and [rods], keeping the holo-image indications in mind..."))
 	else
-		user.visible_message(span_danger("[user] begins soldering [victim]'s [limb.plaintext_zone] with [welder] and [rods]..."), span_warning("You begin soldering [user == victim ? "your" : "[victim]'s"] [limb.plaintext_zone] with [welder] and [rods]...")))
+		user.visible_message(span_danger("[user] begins soldering [victim]'s [limb.plaintext_zone] with [welder] and [rods]..."), span_warning("You begin soldering [user == victim ? "your" : "[victim]'s"] [limb.plaintext_zone] with [welder] and [rods]..."))
 
 	playsound(user, 'sound/items/handling/surgery/cautery1.ogg', 75, TRUE)
 	if(!welder.use_tool(victim, user, treatment_delay, amount = 1, volume = 50, extra_checks = CALLBACK(src, PROC_REF(still_exists))))
