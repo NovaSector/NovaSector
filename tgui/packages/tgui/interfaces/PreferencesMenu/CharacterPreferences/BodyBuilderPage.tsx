@@ -337,6 +337,15 @@ function PreviewPanel(props: { popups: CharacterPopups }) {
         </Stack.Item>
         <Stack.Item position="relative">
           <Stack>
+            <Stack.Item>
+              <Button
+                icon="glasses"
+                selected={!!data.show_quirk_items}
+                tooltip="Show Quirk Items"
+                tooltipPosition="bottom-start"
+                onClick={() => act('toggle_quirk_items')}
+              />
+            </Stack.Item>
             <Stack.Item grow basis={0}>
               <SideDropdown
                 width="100%"
@@ -345,15 +354,6 @@ function PreviewPanel(props: { popups: CharacterPopups }) {
                 onSelected={(value) =>
                   act('update_preview', { updated_preview: value })
                 }
-              />
-            </Stack.Item>
-            <Stack.Item>
-              <Button
-                icon="glasses"
-                selected={!!data.show_quirk_items}
-                tooltip="Show Quirk Items"
-                tooltipPosition="bottom"
-                onClick={() => act('toggle_quirk_items')}
               />
             </Stack.Item>
           </Stack>
