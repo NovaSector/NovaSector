@@ -58,9 +58,10 @@ Until the old species are removed, the limb augments and whitelists in `species_
 - `code/controllers/subsystem/processing/quirks.dm`: `GLOB.quirk_blacklist`, random quirks skip heritage
 - `code/datums/dna/dna.dm`: `set_species()`
 - `code/datums/emotes.dm`: species-restricted emotes
+- `code/modules/client/preferences.dm`: quirk item preview toggle, `validate_quirks()`
 - `code/modules/client/preferences/species.dm`: `init_possible_values()`, species data
 - `code/modules/client/preferences/middleware/jobs.dm`: `get_unavailable_jobs_for_species()`
-- `code/modules/client/preferences/middleware/quirks.dm`: `heritage_quirk` data
+- `code/modules/client/preferences/middleware/quirks.dm`: `heritage_quirk` data, species checks use `can_be_taken_by()`
 - `code/modules/client/preferences/middleware/species.dm`: `create_spritesheets()`
 - `code/modules/clothing/neck/pearl.dm`: resets limbs with `reset_bodypart_overrides()`
 - `code/modules/mob/dead/new_player/preferences_setup.dm`: Oversized preview fix

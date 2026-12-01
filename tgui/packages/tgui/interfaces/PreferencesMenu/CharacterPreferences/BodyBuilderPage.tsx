@@ -51,6 +51,8 @@ type CharacterPopups = {
   openNames: () => void;
   openVocals: () => void;
   openDelete: () => void;
+  /** Whether a popup is open so we can hide the preview. */
+  anyOpen: boolean;
 };
 
 enum BuilderTab {
@@ -325,21 +327,36 @@ function PreviewPanel(props: { popups: CharacterPopups }) {
         </Stack.Item>
         {/* Only the space the controls leave. The native map draws over anything it overlaps. */}
         <Stack.Item grow basis={0} align="center">
-          <CharacterPreview
-            id={data.character_preview_view}
-            height="100%"
-            width="280px"
-          />
+          {!popups.anyOpen && (
+            <CharacterPreview
+              id={data.character_preview_view}
+              height="100%"
+              width="280px"
+            />
+          )}
         </Stack.Item>
         <Stack.Item position="relative">
-          <SideDropdown
-            width="100%"
-            selected={data.preview_selection}
-            options={data.preview_options}
-            onSelected={(value) =>
-              act('update_preview', { updated_preview: value })
-            }
-          />
+          <Stack>
+            <Stack.Item grow basis={0}>
+              <SideDropdown
+                width="100%"
+                selected={data.preview_selection}
+                options={data.preview_options}
+                onSelected={(value) =>
+                  act('update_preview', { updated_preview: value })
+                }
+              />
+            </Stack.Item>
+            <Stack.Item>
+              <Button
+                icon="glasses"
+                selected={!!data.show_quirk_items}
+                tooltip="Show Quirk Items"
+                tooltipPosition="bottom"
+                onClick={() => act('toggle_quirk_items')}
+              />
+            </Stack.Item>
+          </Stack>
         </Stack.Item>
         <Stack.Item position="relative">
           <SideDropdown
@@ -906,6 +923,7 @@ export function BodyBuilderPage(props: { openSpecies: () => void }) {
     openNames: () => setNamesOpen(true),
     openVocals: () => setVocalsOpen(true),
     openDelete: () => setDeleteOpen(true),
+    anyOpen: namesOpen || vocalsOpen || deleteOpen,
   };
 
   if (!builder?.enabled || !zones) {

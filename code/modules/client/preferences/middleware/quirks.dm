@@ -21,7 +21,7 @@
 	for(var/quirk_name in preferences.all_quirks)
 		var/quirk_path = SSquirks.quirks[quirk_name]
 		var/datum/quirk/quirk_prototype = SSquirks.quirk_prototypes[quirk_path]
-		if(!quirk_prototype.is_species_appropriate(selected_species_type))
+		if(!quirk_prototype.can_be_taken_by(preferences, selected_species_type)) // NOVA EDIT CHANGE - Custom species heritage - ORIGINAL: if(!quirk_prototype.is_species_appropriate(selected_species_type))
 			LAZYADD(incompatible_quirks, quirk_name)
 	if(!LAZYLEN(incompatible_quirks))
 		return
@@ -46,7 +46,7 @@
 	var/list/species_blacklist = list()
 	var/datum/species/mob_species = preferences.read_preference(/datum/preference/choiced/species)
 	for(var/datum/quirk/quirk_type as anything in SSquirks.quirk_prototypes)
-		if(!SSquirks.quirk_prototypes[quirk_type].is_species_appropriate(mob_species))
+		if(!SSquirks.quirk_prototypes[quirk_type].can_be_taken_by(preferences, mob_species)) // NOVA EDIT CHANGE - Custom species heritage - ORIGINAL: if(!SSquirks.quirk_prototypes[quirk_type].is_species_appropriate(mob_species))
 			species_blacklist += quirk_type::name
 	return species_blacklist
 

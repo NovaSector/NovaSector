@@ -1,27 +1,36 @@
 /// Moving characters from an old species onto the custom species keeps them the same, and happens only once.
 /datum/unit_test/custom_species_migration
 	var/old_config
+	/// Species this test enabled, to disable again afterwards.
+	var/list/added_races = list()
 
 /datum/unit_test/custom_species_migration/Run()
 	old_config = CONFIG_GET(flag/custom_species_enabled)
 	CONFIG_SET(flag/custom_species_enabled, TRUE)
 
-	var/presets_checked = 0
+	// CI doesn't load the config that enables these species
+	for(var/legacy_id in get_species_presets_by_legacy_id())
+		if(legacy_id in CONFIG_GET(keyed_list/roundstart_races))
+			continue
+		CONFIG_SET(keyed_list/roundstart_races, legacy_id)
+		added_races += legacy_id
+
 	for(var/preset_id, preset_instance in GLOB.species_presets)
 		var/datum/species_preset/preset = preset_instance
-		if(preset.is_available())
-			check_preset(preset)
-			presets_checked++
-	TEST_ASSERT(presets_checked > 1, "Only [presets_checked] species presets are available, so the migration was barely tested.")
+		TEST_ASSERT(preset.is_available(), "The [preset.name] preset isn't available with its species enabled.")
+		check_preset(preset)
 	check_skin_tone_off()
 	check_augment_conversion()
 	check_frame_lock_keeps_augment()
 	check_ignored_choices()
+	check_keeps_masquerade()
 	check_built_body()
 	check_not_migrated()
 
 /datum/unit_test/custom_species_migration/Destroy()
 	CONFIG_SET(flag/custom_species_enabled, old_config)
+	var/list/roundstart_races = CONFIG_GET(keyed_list/roundstart_races)
+	roundstart_races -= added_races
 	return ..()
 
 /// Fresh preferences for a character of this species, with save data to match.
@@ -61,6 +70,11 @@
 	for(var/index in 1 to length(preset.heritage_quirks))
 		var/datum/quirk/heritage_type = preset.heritage_quirks[index]
 		TEST_ASSERT_EQUAL(preferences.all_quirks[index], initial(heritage_type.name), "A migrated [legacy.id] doesn't have [initial(heritage_type.name)] first in its quirks.")
+
+	for(var/quirk_type in SSquirks.quirk_prototypes)
+		var/datum/quirk/quirk = SSquirks.quirk_prototypes[quirk_type]
+		if(quirk.is_species_appropriate(legacy.type) && !quirk.can_be_taken_by(preferences, /datum/species/custom))
+			TEST_FAIL("A [legacy.id] could take [quirk.name], but a migrated one can't.")
 
 	var/before = json_encode(save_data)
 	TEST_ASSERT(!preferences.migrate_to_custom_species(save_data), "A [legacy.id] character was migrated twice.")
@@ -143,6 +157,21 @@
 		preferences.migrate_to_custom_species(save_data)
 		TEST_ASSERT_EQUAL(preferences.read_preference(/datum/preference/choiced/custom_limb/l_leg), moth_preset.get_limb_styles()[BODY_ZONE_L_LEG], "A moth's skipped leg augment became their left leg.")
 		TEST_ASSERT(!(AUGMENT_SLOT_L_LEG in preferences.augments), "A moth's skipped leg augment was left in, where it would start applying.")
+
+/// Masquerade needs a blood drinker, which is heritage on a migrated hemophage.
+/datum/unit_test/custom_species_migration/proc/check_keeps_masquerade()
+	var/masquerade = /datum/quirk/masquerade_food::name
+	var/list/save_data = list()
+	var/datum/preferences/preferences = make_character(/datum/species/hemophage, save_data)
+	// Nearsighted pays for it
+	preferences.all_quirks = list(/datum/quirk/item_quirk/nearsighted::name, masquerade)
+	preferences.migrate_to_custom_species(save_data)
+	preferences.validate_quirks()
+	TEST_ASSERT(masquerade in preferences.all_quirks, "A migrated hemophage lost Masquerade.")
+
+	preferences.all_quirks -= /datum/quirk/heritage/biology/hemophage::name
+	preferences.validate_quirks()
+	TEST_ASSERT(!(masquerade in preferences.all_quirks), "A custom character who doesn't drink blood kept Masquerade.")
 
 /// Parts of a migrated body that come from preferences other than the species.
 /datum/unit_test/custom_species_migration/proc/check_built_body()

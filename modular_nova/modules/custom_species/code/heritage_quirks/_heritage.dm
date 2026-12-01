@@ -2,6 +2,10 @@
 	/// Is this a heritage quirk?
 	var/heritage_quirk = FALSE
 
+/// Whether this character could take this quirk as the given species. Override it for quirks that need something heritage can give.
+/datum/quirk/proc/can_be_taken_by(datum/preferences/preferences, datum/species/mob_species)
+	return is_species_appropriate(mob_species)
+
 /**
  * A piece of a species' biology that any custom species character can pick. Declare what it takes from `source_species`,
  * and the values are read from that species when the body is built, so changes to the species carry over automatically.
@@ -111,6 +115,17 @@
 		for(var/quirk_type in valid_subtypesof(/datum/quirk/heritage))
 			prototypes[quirk_type] = new quirk_type
 	return prototypes
+
+/// Returns TRUE if one of these preferences' heritage quirks would give this trait as the given species.
+/datum/preferences/proc/has_heritage_trait(trait, datum/species/mob_species)
+	if(!GLOB.species_prototypes[mob_species].uses_heritage)
+		return FALSE
+	var/list/prototypes = get_heritage_quirk_prototypes()
+	for(var/quirk_name in all_quirks)
+		var/datum/quirk/heritage/heritage = prototypes[SSquirks.quirks[quirk_name]]
+		if(heritage && (trait in heritage.granted_traits))
+			return TRUE
+	return FALSE
 
 /// Returns TRUE if one of these preferences' heritage quirks gives its own blood type, so the blood type choice doesn't apply.
 /datum/preferences/proc/has_heritage_blood_type()

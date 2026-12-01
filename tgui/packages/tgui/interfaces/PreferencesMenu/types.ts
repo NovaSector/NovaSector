@@ -274,6 +274,7 @@ export type PreferencesMenuData = {
   // NOVA EDIT ADDITION START
   preview_options: string[];
   preview_selection: string;
+  show_quirk_items: BooleanLike;
 
   erp_pref: BooleanLike;
   erp_belly_pref: BooleanLike;
