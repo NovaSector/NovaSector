@@ -155,6 +155,15 @@
 	icon = 'modular_nova/modules/mapping/icons/areas/areas_station.dmi'
 	icon_state = "cryopods"
 
+/area/station/common/cryopods/floor1
+	name = "First Floor Cryogenics"
+
+/area/station/common/cryopods/floor2
+	name = "Second Floor Cryogenics"
+
+/area/station/common/cryopods/floor3
+	name = "Third Floor Cryogenics"
+
 /area/station/service/salon
 	name = "\improper Salon"
 	icon = 'modular_nova/modules/mapping/icons/areas/areas_station.dmi'
@@ -732,3 +741,35 @@
 /area/station/maintenance/condemned_med
 	name = "Old Medbay"
 	icon_state = "abandoned_medbay"
+
+// Event Areas
+
+/area/station/service/halloweenthing/indoors
+	name = "\improper Indoors"
+	icon_state = "explored"
+	requires_power = TRUE
+	default_gravity = STANDARD_GRAVITY
+
+/area/station/service/halloweenthing/outdoors
+	name = "\improper Outdoors"
+	icon_state = "explored"
+	static_lighting = TRUE
+	base_lighting_alpha = 50
+	base_lighting_color = "#4881ecff"
+	requires_power = TRUE
+	default_gravity = STANDARD_GRAVITY
+
+/area/station/service/halloweenactionthing/indoors
+	name = "\improper NT-Colony-28 Interior Area"
+	icon_state = "explored"
+	requires_power = FALSE
+	default_gravity = STANDARD_GRAVITY
+
+/area/station/service/halloweenactionthing/outdoors
+	name = "\improper NT-Colony-28 Exterior Area"
+	icon_state = "explored"
+	static_lighting = TRUE
+	base_lighting_alpha = 50
+	base_lighting_color = "#4881ecff"
+	requires_power = FALSE
+	default_gravity = STANDARD_GRAVITY
