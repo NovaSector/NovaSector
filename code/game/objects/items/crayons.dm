@@ -1007,14 +1007,12 @@
 		return FALSE
 
 	var/list/skins = list()
-	/* var/static/list/style_list_icons = list( // NOVA EDIT REMOVAL START
+	var/static/list/style_list_icons = list(
 		"standard" = 'icons/mob/augmentation/augments.dmi',
 		"engineer" = 'icons/mob/augmentation/augments_engineer.dmi',
 		"security" = 'icons/mob/augmentation/augments_security.dmi',
 		"mining" = 'icons/mob/augmentation/augments_mining.dmi',
 		)
-	*/ // NOVA EDIT REMOVAL END
-	var/static/list/style_list_icons = GLOB.robotic_styles_list //NOVA EDIT ADDITION
 	var/static/list/advanced_style_list_icons = list(
 		"standard" = 'icons/mob/augmentation/advanced_augments.dmi',
 		"engineer" = 'icons/mob/augmentation/advanced_augments_engineer.dmi',
@@ -1023,6 +1021,10 @@
 		)
 
 	var/list/active_style_icons = initial(limb.icon) == 'icons/mob/augmentation/advanced_augments.dmi' ? advanced_style_list_icons : style_list_icons
+	// NOVA EDIT ADDITION START - Nova's robotic styles
+	if(active_style_icons == style_list_icons)
+		return color_limb_nova(limb, user)
+	// NOVA EDIT ADDITION END
 
 	for(var/skin_option in active_style_icons)
 		var/image/part_image = image(icon = active_style_icons[skin_option], icon_state = "[limb.limb_id]_[limb.body_zone]")
@@ -1032,6 +1034,7 @@
 	var/choice = show_radial_menu(user, src, skins, require_near = TRUE)
 	if(choice && (use_charges(user, 5, requires_full = FALSE)))
 		playsound(user.loc, 'sound/effects/spray.ogg', 5, TRUE, 5)
+		limb.current_style = choice // NOVA EDIT ADDITION - Refreshes the limb icon cache key
 		limb.change_appearance(active_style_icons[choice], greyscale = FALSE)
 	return TRUE
 
