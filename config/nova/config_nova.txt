@@ -253,3 +253,6 @@ SAVEFILE_UPLOAD_LIMIT 2000
 ## After 5 minutes of any players being in the game, this system will check
 ## what departments are empty and add emergency access to all their airlocks.
 #ENABLE_ROUNDSTART_EMERGENCY_ACCESS
+
+## Uncomment to enable the custom species and the Body Builder tab in character preferences
+CUSTOM_SPECIES_ENABLED

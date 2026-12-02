@@ -92,7 +92,7 @@
 		visitor.put_in_wheelchair()
 	if(isplasmaman(visitor))
 		backpack_contents += list(/obj/item/tank/internals/plasmaman/belt/full = 2)
-	if(isvox(visitor) || isvoxprimalis(visitor))
+	if(visitor.species_breathes_nitrogen())
 		backpack_contents += list(/obj/item/tank/internals/nitrogen/belt/full = 2)
 
 /datum/action/toggle_dead_chat_mob

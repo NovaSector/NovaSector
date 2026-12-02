@@ -32,7 +32,7 @@
 		return
 
 	var/should_greyscale_limbs
-	if(!preferences.read_preference(/datum/preference/toggle/skin_tone_toggle))
+	if(!target.dna.species.uses_heritage && !preferences.read_preference(/datum/preference/toggle/skin_tone_toggle)) // Custom species keep the limbs they picked
 		var/datum/preference/toggle/skin_tone_toggle/skin_tone_toggle = GLOB.preference_entries[/datum/preference/toggle/skin_tone_toggle]
 		if(skin_tone_toggle.is_accessible(preferences))
 			should_greyscale_limbs = TRUE
@@ -244,6 +244,7 @@
 	data["taur_legs"] = (taur_choice.is_accessible(preferences) && preferences.read_preference(/datum/preference/choiced/mutant_choice/taur) != SPRITE_ACCESSORY_NONE)
 	data["digi_legs"] = preferences.read_preference(/datum/preference/choiced/digitigrade_legs) == DIGITIGRADE_LEGS
 	data["allow_mismatched_parts"] = preferences.read_preference(/datum/preference/toggle/allow_mismatched_parts)
+	data["augment_species"] = preferences.get_species_identity_id()
 
 	data["markings"]        = fix_colors_on_markings_to_tgui()
 	data["augments"]        = preferences.augments.Copy()
@@ -256,11 +257,18 @@
 
 /// Performs DM-side validation for anything we are reading from prefs
 /datum/preference_middleware/limbs_and_markings/proc/is_aug_valid_for_prefs(datum/augment_item/aug, augment_slot, mob/user, datum/preferences/prefs)
-	var/species_type = prefs.read_preference(/datum/preference/choiced/species)
-	var/datum/species/species = GLOB.species_prototypes[species_type]
-	if(aug.species_blacklist && aug.species_blacklist[species.id])
+	if(aug.get_pref_slot() != augment_slot) // Under any other key it would stack with the augment that belongs there
 		return FALSE
-	if(aug.species_whitelist && !aug.species_whitelist[species.id])
+	var/datum/augment_item/implant/implant_aug = astype(aug, /datum/augment_item/implant)
+	if(implant_aug)
+		var/datum/augment_item/limb/host_limb = astype(GLOB.augment_items[prefs.augments[implant_aug.slot]], /datum/augment_item/limb)
+		if(host_limb && !host_limb.allows_implants)
+			return FALSE
+	// A custom species character counts as their preset's species, the same as for jobs
+	var/species_id = prefs.get_species_identity_id()
+	if(aug.species_blacklist && aug.species_blacklist[species_id])
+		return FALSE
+	if(aug.species_whitelist && !aug.species_whitelist[species_id])
 		return FALSE
 	var/digi_legs = prefs.read_preference(/datum/preference/choiced/digitigrade_legs) == DIGITIGRADE_LEGS
 	if(digi_legs)
@@ -286,7 +294,7 @@
 	var/augment_slot = params["slot"]
 	var/datum/augment_item/old_augment = GLOB.augment_items[preferences.augments[augment_slot]]
 	if(!augment_path)
-		if(!SSquirks.points_enabled || preferences.GetQuirkBalance() + old_augment?.cost > 0)
+		if(!SSquirks.points_enabled || preferences.GetQuirkBalance() + old_augment?.cost >= 0)
 			preferences.augments -= augment_slot
 	else
 		var/datum/augment_item/aug = GLOB.augment_items[augment_path] // This augment path does not exist
@@ -295,8 +303,11 @@
 		if(!is_aug_valid_for_prefs(GLOB.augment_items[augment_path], augment_slot, user, preferences))
 			return
 		preferences.augments[augment_slot] = augment_path
+		var/datum/augment_item/limb/new_limb = astype(aug, /datum/augment_item/limb)
+		if(new_limb && !new_limb.allows_implants) // The implant has nowhere to go now
+			preferences.augments -= "[augment_slot] implant"
 	filter_quirks_and_refresh(user)
-	preferences.character_preview_view.update_body()
+	preferences.character_preview_view?.update_body()
 	return TRUE
 
 /datum/preference_middleware/limbs_and_markings/proc/set_bodypart_aug_style(list/params, mob/user)
@@ -309,7 +320,7 @@
 		if(isnull(style))
 			return
 		preferences.augment_limb_styles[augment_slot] = style_name
-	preferences.character_preview_view.update_body()
+	preferences.character_preview_view?.update_body()
 	return TRUE
 
 /datum/preference_middleware/limbs_and_markings/proc/set_internal_implant_aug(list/params, mob/user)
@@ -317,7 +328,7 @@
 	var/augment_path = text2path(params["augment_path"])
 	var/datum/augment_item/old_augment = GLOB.augment_items[preferences.augments[slot]]
 	if(!augment_path)
-		if(!SSquirks.points_enabled || preferences.GetQuirkBalance() + old_augment?.cost > 0)
+		if(!SSquirks.points_enabled || preferences.GetQuirkBalance() + old_augment?.cost >= 0)
 			preferences.augments -= slot
 	else
 		var/datum/augment_item/aug = GLOB.augment_items[augment_path]
@@ -327,7 +338,7 @@
 			return
 		preferences.augments[slot] = augment_path
 	filter_quirks_and_refresh(user)
-	preferences.character_preview_view.update_body()
+	preferences.character_preview_view?.update_body()
 	return TRUE
 
 /datum/preference_middleware/limbs_and_markings/proc/filter_quirks_and_refresh(mob/user)
@@ -377,7 +388,7 @@
 	)
 	var/datum/species/current_species = GLOB.species_prototypes[species_type]
 	preferences.body_markings[bodypart_slot] += list("[marking_name]" = list(marking.get_default_color(features, current_species), FALSE))
-	preferences.character_preview_view.update_body()
+	preferences.character_preview_view?.update_body()
 	return TRUE
 
 /datum/preference_middleware/limbs_and_markings/proc/change_marking(list/params, mob/user)
@@ -394,7 +405,7 @@
 		else
 			new_markings[entry] = markings[entry]
 	preferences.body_markings[bodypart_slot] = new_markings
-	preferences.character_preview_view.update_body()
+	preferences.character_preview_view?.update_body()
 	return TRUE
 
 /datum/preference_middleware/limbs_and_markings/proc/color_marking(list/params, mob/user)
@@ -414,7 +425,7 @@
 		return TRUE
 	new_markings[target_entry][1] = new_color
 	preferences.body_markings[bodypart_slot] = new_markings
-	preferences.character_preview_view.update_body()
+	preferences.character_preview_view?.update_body()
 	return TRUE
 
 /datum/preference_middleware/limbs_and_markings/proc/change_emissive_marking(list/params, mob/user)
@@ -432,7 +443,7 @@
 		new_markings[entry] = marking_data
 	new_markings[target_entry][2] = sanitize_integer(emissive)
 	preferences.body_markings[bodypart_slot] = new_markings
-	preferences.character_preview_view.update_body()
+	preferences.character_preview_view?.update_body()
 	return TRUE
 
 /datum/preference_middleware/limbs_and_markings/proc/remove_marking(list/params, mob/user)
@@ -447,7 +458,7 @@
 			continue
 		new_markings[entry] = marking_data
 	preferences.body_markings[bodypart_slot] = new_markings
-	preferences.character_preview_view.update_body()
+	preferences.character_preview_view?.update_body()
 	return TRUE
 
 /datum/preference_middleware/limbs_and_markings/proc/set_preset(list/params, mob/user)
@@ -464,7 +475,7 @@
 		)
 		var/datum/species/current_species = GLOB.species_prototypes[species_type]
 		preferences.body_markings = assemble_body_markings_from_set(BMS, features, current_species)
-	preferences.character_preview_view.update_body()
+	preferences.character_preview_view?.update_body()
 	return TRUE
 
 #undef DEFAULT_NAME

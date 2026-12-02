@@ -32,13 +32,11 @@
 	return FALSE
 
 /datum/job/proc/has_banned_species(datum/preferences/pref, species_id)
-	var/my_id = species_id
-	if(isnull(species_id))
-		var/datum/species/species = pref.read_preference(/datum/preference/choiced/species)
-		my_id = species::id
+	// Custom species characters are judged by their heritage, which doesn't need to be a selectable species itself.
+	var/my_id = species_id || pref.get_species_identity_id()
 	if(species_whitelist && isnull(species_whitelist[my_id]))
 		return TRUE
-	else if(isnull(GLOB.roundstart_races[my_id]))
+	else if(isnull(GLOB.roundstart_races[my_id]) && pref?.read_preference(/datum/preference/choiced/species) != /datum/species/custom)
 		return TRUE
 	if(species_blacklist && species_blacklist[my_id])
 		return TRUE

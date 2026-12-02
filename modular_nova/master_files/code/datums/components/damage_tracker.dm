@@ -38,8 +38,8 @@
 	var/need_mob_update
 	need_mob_update += tracked_mob.set_brute_loss(brute_damage, updating_health = FALSE)
 	need_mob_update += tracked_mob.set_fire_loss(burn_damage, updating_health = FALSE)
-	need_mob_update += tracked_mob.set_fire_loss(toxin_damage, updating_health = FALSE)
-	need_mob_update += tracked_mob.set_fire_loss(oxygen_damage, updating_health = FALSE)
+	need_mob_update += tracked_mob.set_tox_loss(toxin_damage, updating_health = FALSE)
+	need_mob_update += tracked_mob.set_oxy_loss(oxygen_damage, updating_health = FALSE)
 	if(need_mob_update)
 		tracked_mob.updatehealth()
 	tracked_mob.set_blood_volume(stored_blood_volume)

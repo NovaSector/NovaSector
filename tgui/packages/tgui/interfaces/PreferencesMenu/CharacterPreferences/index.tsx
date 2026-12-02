@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'; // NOVA EDIT CHANGE - ORIGINAL: import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react'; // NOVA EDIT CHANGE - ORIGINAL: import { useState } from 'react';
 import { useBackend } from 'tgui/backend';
 import { Dropdown, Stack } from 'tgui-core/components'; // NOVA EDIT CHANGE - ORIGINAL: import { Button, Stack } from 'tgui-core/components';
 import { exhaustiveCheck } from 'tgui-core/exhaustive';
@@ -8,6 +8,7 @@ import type { PreferencesMenuData } from '../types';
 import { AntagsPage } from './AntagsPage';
 import { JobsPage } from './JobsPage';
 // NOVA EDIT ADDITION START
+import { BodyBuilderPage } from './BodyBuilderPage';
 import { LanguagesPage } from './LanguagesMenu';
 import { AugmentsTab, LimbsPage } from './LimbsPage';
 // NOVA EDIT ADDITION END
@@ -25,6 +26,7 @@ enum Page {
   Loadout,
   // NOVA EDIT ADDITION START
   Limbs,
+  BodyBuilder,
   Languages,
   // NOVA EDIT ADDITION END
 }
@@ -117,9 +119,25 @@ export function CharacterPreferenceWindow(props: {
 }) {
   const { act, data } = useBackend<PreferencesMenuData>();
   const [augmentsTab, setAugmentsTab] = useState<AugmentsTab | null>(null);
-  const [currentPage, setCurrentPageRaw] = useState(Page.Main);
+  // The Body Builder replaces the Character and Augments+ tabs while it's enabled, so it's where the menu opens
+  const bodyBuilderEnabled = !!data.body_builder?.enabled;
+  const startPage = bodyBuilderEnabled ? Page.BodyBuilder : Page.Main;
+  const [currentPage, setCurrentPageRaw] = useState(startPage);
+  // The species page goes back to whichever tab opened it
+  const [speciesOpenedFrom, setSpeciesOpenedFrom] = useState(startPage);
+  // Opening on the Body Builder needs its taller window, which switching to it would otherwise ask for
+  useEffect(() => {
+    if (startPage === Page.BodyBuilder) {
+      props.onAugmentsTabChange?.(AugmentsTab.Markings);
+    }
+  }, []);
+  const openSpeciesFrom = (page: Page) => {
+    setSpeciesOpenedFrom(page);
+    setCurrentPage(Page.Species);
+  };
   const setCurrentPage = (page: Page) => {
-    if (page !== Page.Limbs) props.onAugmentsTabChange?.(null);
+    if (page !== Page.Limbs && page !== Page.BodyBuilder)
+      props.onAugmentsTabChange?.(null);
     else props.onAugmentsTabChange?.(AugmentsTab.Markings);
     document.querySelector('[style*="overflow"]')?.scrollTo(0, 0);
     setCurrentPageRaw(page);
@@ -127,6 +145,27 @@ export function CharacterPreferenceWindow(props: {
   // NOVA EDIT ADDITION END
 
   let pageContents;
+  // NOVA EDIT ADDITION START - The Body Builder replaces the Character and Augments+ tabs while it's enabled
+  const characterButton = (
+    <PageButton
+      currentPage={currentPage}
+      page={Page.Main}
+      setPage={setCurrentPage}
+      otherActivePages={[Page.Species]}
+    >
+      Character
+    </PageButton>
+  );
+  const augmentsButton = (
+    <PageButton
+      currentPage={currentPage}
+      page={Page.Limbs}
+      setPage={setCurrentPage}
+    >
+      Augments+
+    </PageButton>
+  );
+  // NOVA EDIT ADDITION END
 
   switch (currentPage) {
     case Page.Antags:
@@ -137,13 +176,13 @@ export function CharacterPreferenceWindow(props: {
       break;
     case Page.Main:
       pageContents = (
-        <MainPage openSpecies={() => setCurrentPage(Page.Species)} />
+        <MainPage openSpecies={() => openSpeciesFrom(Page.Main)} /> // NOVA EDIT CHANGE - ORIGINAL: <MainPage openSpecies={() => setCurrentPage(Page.Species)} />
       );
 
       break;
     case Page.Species:
       pageContents = (
-        <SpeciesPage closeSpecies={() => setCurrentPage(Page.Main)} />
+        <SpeciesPage closeSpecies={() => setCurrentPage(speciesOpenedFrom)} /> // NOVA EDIT CHANGE - ORIGINAL: <SpeciesPage closeSpecies={() => setCurrentPage(Page.Main)} />
       );
 
       break;
@@ -162,6 +201,13 @@ export function CharacterPreferenceWindow(props: {
             props.onAugmentsTabChange?.(tab);
             setAugmentsTab(tab);
           }}
+        />
+      );
+      break;
+    case Page.BodyBuilder:
+      pageContents = (
+        <BodyBuilderPage
+          openSpecies={() => openSpeciesFrom(Page.BodyBuilder)}
         />
       );
       break;
@@ -195,16 +241,22 @@ export function CharacterPreferenceWindow(props: {
       <Stack.Divider />
       <Stack.Item>
         <Stack fill>
-          <Stack.Item grow>
-            <PageButton
-              currentPage={currentPage}
-              page={Page.Main}
-              setPage={setCurrentPage}
-              otherActivePages={[Page.Species]}
-            >
-              Character
-            </PageButton>
-          </Stack.Item>
+          {/* NOVA EDIT CHANGE START - The Body Builder takes the Character tab's place while it's enabled */}
+          {bodyBuilderEnabled ? (
+            <Stack.Item grow>
+              <PageButton
+                currentPage={currentPage}
+                page={Page.BodyBuilder}
+                setPage={setCurrentPage}
+                otherActivePages={[Page.Species]}
+              >
+                Body Builder
+              </PageButton>
+            </Stack.Item>
+          ) : (
+            <Stack.Item grow>{characterButton}</Stack.Item>
+          )}
+          {/* NOVA EDIT CHANGE END - ORIGINAL: The Character PageButton, now characterButton */}
 
           <Stack.Item grow>
             <PageButton
@@ -230,15 +282,9 @@ export function CharacterPreferenceWindow(props: {
             </PageButton>
           </Stack.Item>
           {/* NOVA EDIT ADDITION START */}
-          <Stack.Item grow>
-            <PageButton
-              currentPage={currentPage}
-              page={Page.Limbs}
-              setPage={setCurrentPage}
-            >
-              Augments+
-            </PageButton>
-          </Stack.Item>
+          {!bodyBuilderEnabled && (
+            <Stack.Item grow>{augmentsButton}</Stack.Item>
+          )}
 
           <Stack.Item grow>
             <PageButton
