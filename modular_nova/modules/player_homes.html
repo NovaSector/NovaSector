@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="../../"><link rel="stylesheet" href="dmdoc.css"><title>modular_nova/modules/player_homes/README.md - /tg/ Station 13</title></head><body><header><a href="index.html">/tg/ Station 13</a> - <a href="index.html#modules">Modules</a> - <a href="index.html#types">Types</a></header><main><h1>Player Homes <aside>modular_nova/modules/player_homes/README.md</aside> <a href="https://github.com/NovaSector/NovaSector/blob/8a1449582eb4c4c5e3e410d64b720d0da74455bc/modular_nova/modules/player_homes/README.md"><img src="git.png" width="16" height="16" title="modular_nova/modules/player_homes/README.md"></a></h1><table class="summary" cellspacing="0"><tr><td colspan="2"><p>Persistent per-account housing. A player enters through the registry terminal in the cafe, rearranges
+the rooms, and saves from the console inside. The save is a real <code>.dmm</code> under their ckey, so it
+reloads next round and every character on the account shares it.</p>
+<p>An account can hold up to <code>HOME_MAX_SLOTS</code> (10) homes, each in its own numbered slot. A home is
+identified by <code>(ckey, slot)</code> everywhere: <code>SShomes.home_key()</code> builds the key that <code>active_homes</code>, the
+preview cache and held deliveries go by. Requisition and knock cooldowns stay per account, so more
+homes never means more requisitions.</p>
+<p>Homes load into a turf reservation on demand and unload once the last minded occupant leaves. Nothing
+is ever saved automatically. Saving is always an explicit press of the console.</p>
+<h2 id="files">Files</h2><table><thead><tr><th>File</th><th>Job</th></tr></thead><tbody>
+<tr><td><code>_home_defines.dm</code></td><td>Defines, config entries, reservation type, starter template list</td></tr>
+<tr><td><code>home_subsystem.dm</code></td><td><code>SShomes</code>: template registry, active homes, blacklists, sidecar I/O</td></tr>
+<tr><td><code>home_persistence.dm</code></td><td>Filing, loading, <code>write_map()</code> saving, backups</td></tr>
+<tr><td><code>home_instance.dm</code></td><td>One loaded home, its area, room settings, the closed-economy strip</td></tr>
+<tr><td><code>home_door.dm</code></td><td>Front door turf and its flat-pack</td></tr>
+<tr><td><code>home_terminal.dm</code></td><td>Cafe pad; knocking to visit</td></tr>
+<tr><td><code>home_console.dm</code></td><td>Console inside: save, settings, requisitions; the waste compactor</td></tr>
+<tr><td><code>home_supply.dm</code></td><td>Requisition filing, drop pods, admin approval queue</td></tr>
+<tr><td><code>home_supply_catalogue.dm</code></td><td>Pure data: what the console can call down</td></tr>
+<tr><td><code>home_preview.dm</code></td><td>Renders the terminal's preview picture at save time</td></tr>
+<tr><td><code>home_stand_ins.dm</code></td><td>Stand-ins for what <code>write_map()</code> can't write: decals, water</td></tr>
+</tbody></table>
+<p>Starter templates: <code>_maps/nova/persistent_housing/</code>
+UI: <code>tgui/packages/tgui/interfaces/</code> (<code>PlayerHome.tsx</code>, <code>HomeConsole.tsx</code>)
+Unit tests: <code>code/modules/unit_tests/~nova/player_homes.dm</code>.</p>
+<h2 id="important-to-know">Important to Know</h2>
+<p><strong>Everything a save spawns is marked <code>TRAIT_HOME_FURNISHING</code>, and the door takes back exactly what
+carries that mark.</strong> That is the whole anti-duplication scheme. Any new way for items to enter or
+leave a home must respect this.</p>
+<p><strong>A save is a <code>.dmm</code>, so only turfs, areas and unblacklisted objects survive it.</strong> Anything else a
+player can see needs a stand-in object written into the file in its place. They live together in
+<code>home_stand_ins.dm</code>.</p>
+<p><strong><code>/area/misc/player_home</code> is deliberately not <code>UNIQUE_AREA</code>.</strong> The map loader reuses areas
+registered in <code>GLOB.areas_by_type</code>; leaving the flag <code>NONE</code> is what gives each loaded home its own
+area instance.</p>
+<h2 id="on-disk">On disk</h2>
+<pre><code>data/player_saves/[c]/[ckey]/homes/[slot]/
+    home.dmm            current record
+    home_backup.dmm     previous save
+    home.json           name, landing offset, lighting, gravity, last-saved, object count
+    home_preview.png    terminal preview
+</code></pre>
+<p>Room settings and the home's name live in the sidecar json, not the map, so changing one never
+touches the record.</p>
+<p>A slot counts as filed only while it has a <code>home.dmm</code>. Demolishing a home deletes that and the
+sidecar but keeps the backup for admins. New claims prefer truly empty slots, so that backup lasts.</p>
+<p>Homes filed before slots existed sat directly in <code>homes/</code>. <code>SShomes.filed_slots()</code>, the only way
+a player's homes are discovered, moves such a record into slot 1 (<code>adopt_legacy_home()</code>).</p>
+<h2 id="adding-a-starter-interior">Adding a starter interior</h2>
+<ol>
+<li>Draw the <code>.dmm</code> into <code>_maps/nova/persistent_housing/</code> — not into this module, since <code>mappath</code> maps
+are read off disk at runtime and only <code>_maps/</code> is deployed. Max 40×40. Everything in
+<code>/area/misc/player_home</code>. Exactly one <code>/turf/closed/indestructible/hoteldoor/fakedoor/player_home</code>.
+The bottom-left turf must touch the rest of the interior and share its area. Include at least one
+<code>/obj/machinery/light</code> — the area uses static lighting. Copy a <code>home_blank_*.dmm</code> to start.</li>
+<li>Add a subtype in <code>code/_home_defines.dm</code> with <code>name</code>, <code>blurb</code>, <code>mappath</code>, and
+<code>landing_zone_x/y_offset</code> (0-based offset from the bottom-left turf).</li>
+</ol>
+<p>For a pool, use <code>/obj/effect/home_water_source</code> rather than <code>/obj/effect/spawner/liquids_spawner</code>.
+Both fill the tile on load, but the plain spawner is stripped by <code>save_blacklist</code> the first time the
+player saves and the pool never comes back. Set <code>water_height</code> for anything other than waist-deep;
+<code>GLOB.home_water_depths</code> in <code>code/home_stand_ins.dm</code> lists the values.</p>
+<h2 id="adding-a-catalogue-line">Adding a catalogue line</h2>
+<p>Subtype the category parent in <code>code/home_supply_catalogue.dm</code> and set <code>name</code>, <code>desc</code>, <code>manifest</code>
+Don't set <code>category</code> on a line, that lives on the parent, along with <code>category_order</code> (the console's layout order).
+Anything under<code>/datum/home_supply/restricted</code> is admin-gated.</p>
+<p>Shipping most things freely is safe only because deliveries are marked.
+Be careful about shipping machines that can create other things (like autolathes) since
+things that get produced don't have the <code>TRAIT_HOME_FURNISHING</code> flag.</p>
+<h2 id="config">Config</h2>
+<pre><code>PLAYER_HOMES_ENABLED 0          # takes the terminal offline, saves untouched
+PLAYER_HOME_SUPPLY_COOLDOWN 30  # seconds between requisitions
+PLAYER_HOME_SLOTS 10            # homes a player may claim, 1 to HOME_MAX_SLOTS
+</code></pre>
+<p>Lowering <code>PLAYER_HOME_SLOTS</code> never takes homes away. It only stops new claims. Admins granting a
+plot can use any slot, whatever the limit.</p>
+<h2 id="admin">Admin</h2>
+<p><strong>Debug → Player Homes</strong>: inspect, grant, download as <code>.dmm</code>, restore backup, wipe, and audit the save tree.
+Every action after the ckey asks which slot, unless only one applies.
+Pending requisitions get APPROVE/DENY links in adminchat.</p></td></tr></table></main><footer>tgstation.dme <a href="https://github.com/NovaSector/NovaSector/tree/8a1449582eb4c4c5e3e410d64b720d0da74455bc">8a14495</a> (master) — <a href="https://github.com/SpaceManiac/SpacemanDMM/blob/master/crates/dmdoc/README.md">dmdoc 1.11.0</a></footer></body></html>
