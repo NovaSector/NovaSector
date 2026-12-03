@@ -680,7 +680,7 @@
 	else if(tool.tool_behaviour == TOOL_CAUTERY || tool.get_temperature() >= FIRE_MINIMUM_TEMPERATURE_TO_EXIST)
 		tool_cauterize(tool, user)
 
-/datum/wound/slash/flesh/synth/adjust_blood_flow(adjust_by, minimum)
+/*/datum/wound/slash/flesh/synth/adjust_blood_flow(adjust_by, minimum)
 	if(blood_flow > WOUND_MAX_BLOODFLOW)
 		blood_flow = WOUND_MAX_BLOODFLOW
 	if(blood_flow < minimum_flow && !QDELETED(src))
@@ -689,7 +689,7 @@
 		else
 			to_chat(victim, span_green("The [get_blood_noun()] leak on your [limb.plaintext_zone] has [!limb.can_bleed() ? "been repaired" : "stopped bleeding"]!"))
 			qdel(src)
-
+*/
 /datum/wound/slash/flesh/synth/on_xadone(power)
 	return
 	// synths don't process many chemicals
@@ -766,6 +766,7 @@
 	if(!welder.use_tool(victim, user, treatment_delay, amount = 1, volume = 50, extra_checks = CALLBACK(src, PROC_REF(still_exists))))
 		return
 	playsound(user, 'sound/items/handling/surgery/cautery2.ogg', 75, TRUE)
+	rods.use(1)
 	var/mob/victim_stored = victim
 	var/blood_cauterized = (0.8 / (self_penalty_mult))
 	adjust_blood_flow(-blood_cauterized)
@@ -821,7 +822,7 @@
 	sound_effect = 'sound/effects/wounds/blood2.ogg'
 	severity = WOUND_SEVERITY_SEVERE
 	initial_flow = 1.75
-	minimum_flow = 1
+	minimum_flow = 0.75
 	clot_rate = 0.00
 	series_threshold_penalty = 25
 	demotes_to = /datum/wound/slash/flesh/synth/moderate
@@ -853,7 +854,7 @@
 	sound_effect = 'sound/effects/wounds/blood3.ogg'
 	severity = WOUND_SEVERITY_CRITICAL
 	initial_flow = 2.75
-	minimum_flow = 2
+	minimum_flow = 1.75
 	clot_rate = 0 // critical cuts do not get worse or better for synths
 	threshold_penalty = 15
 	demotes_to = /datum/wound/slash/flesh/synth/severe
