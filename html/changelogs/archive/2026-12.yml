@@ -1,0 +1,59 @@
+2026-12-02:
+  Arceniu:
+  - bugfix: fixed aas configs test fail message
+  ErdemWilkinson:
+  - image: Added Engineer, Security, and Mining spraypaint sprites for advanced robotic
+      limbs
+  - bugfix: Spraypainting advanced robotic limbs no longer turns their sprite into
+      basic robotic limbs
+  FalloutFalcon:
+  - bugfix: AI wont be held up from low priority behavior because of cooldowns on
+      higher ones
+  Kurgis:
+  - bugfix: Metastation Robotics no longer has its old morgue tray decals that were
+      left behind in its deletion.
+  - map: Modified Metastation's Robotics to restore missing floor decals, and remove
+      the loading bay decal from when it had a morgue tray.
+  Melbert:
+  - qol: Moon heretics can alt-click their hood to show their luscious locks
+  - bugfix: Fixes a niche bug where department orders (and perhaps more things) accidentally
+      allowed any head of staff, rather than only a specific head of staff
+  - bugfix: Exiled players (exile implant, sent through the gateway) are now properly
+      considered exiled to objectives
+  - bugfix: Being exiled to Lavaland is also properly considered exiled to objectives
+  - image: Chaplain robes of all types no longer squash digitigrade legs, nor hide
+      lizard tails.
+  - image: Ablative trenchcoat no longer squashes digitigrade legs
+  - image: Riot armor now conforms to digitigrade legs, rather than squashing
+  - code_imp: Splits the code that checks "should the character's jumpsuit and tail
+      be hidden" in two (one for jumpsuit and one for tail). Report anything weird,
+      such as clothing not hiding your jumpsuit or tail when it should otherwise.
+  - code_imp: Tail/wing mesh effect can now exclude certain parts (in other words
+      some effects may cover tail, but not wings). Report anything that looks broken
+      with that.
+  - bugfix: Changing species while wearing a meshing piece of clothing no longer makes
+      all of your features meshed by it
+  Melbert, Aliceee2ch:
+  - rscadd: Crew monitoring console now has a station map integrated, visually showing
+      crew locations
+  PapaMichael:
+  - bugfix: Cream Pies and Spraycans now properly mess up your face again
+  - bugfix: AI tracking from the crew monitoring console now works for people who
+      have set an ID card honorific too
+  dwinters99:
+  - rscadd: Updated bruh_moment list
+  lelandkemble:
+  - rscadd: Added Child-Safe Technology to medicine lids. You might need to help some
+      of your less bright coworkers open them.
+  - balance: TCG's "Taunt" ability now actually does something
+  - bugfix: fixed a method to create cardless TCG decks
+  pebis36012:
+  - bugfix: Chameleon Module's Modsuit no longer becomes an error sign upon powering
+      down
+  - bugfix: Chameleon Module will now will work after uninstalled while on, and reinstalled
+  - bugfix: Chameleon Module will now revert to its previous disguise when powered
+      off
+  - bugfix: Chameleon Module will no longer drop disguise when clicked while disguised,
+      but open up the menu to pick one
+  sqnztb:
+  - rscadd: New persistent player housing system, accessible in the Ghost Cafe.

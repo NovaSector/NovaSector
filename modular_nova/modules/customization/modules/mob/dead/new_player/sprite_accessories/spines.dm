@@ -45,7 +45,7 @@
 	if(FEATURE_TAIL in wearer.try_hide_mutant_parts)
 		return TRUE
 
-	if(wearer.obscured_slots & HIDETAIL)
+	if(wearer.obscured_slots & HIDETAIL_NOVA)
 		return TRUE
 
 	return FALSE
