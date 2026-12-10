@@ -163,7 +163,7 @@
 	if(attacker_has_blood && living_attacker.get_blood_volume() < BLOOD_VOLUME_MAXIMUM)
 		living_attacker.adjust_blood_volume(5)
 	if(isbodypart(active_arm) && !IS_ROBOTIC_LIMB(active_arm))
-		living_attacker.apply_damage(damage*0.75, TOX, forced = TRUE)
+		living_attacker.apply_damage(damage*0.75, TOX, damage_flags = DAMAGE_FORCED|DAMAGE_NO_MULTIPLIERS)
 		if(attacker_has_blood)
 			living_attacker.adjust_blood_volume(-7)
 

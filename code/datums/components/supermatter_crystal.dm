@@ -318,7 +318,7 @@
 			var/turf/blast_destination = find_blast_destination(atom_source)
 			if(blast_destination)
 				do_teleport(consumed_mob, blast_destination, no_effects = TRUE, forced = TRUE)
-			consumed_mob.apply_damage(600, BURN, spread_damage = TRUE)
+			consumed_mob.apply_damage(600, BURN, damage_flags = DAMAGE_SPREAD)
 			consumed_mob.become_husk(BURN)
 		// NOVA EDIT ADDITION END
 		if(should_dust) consumed_mob.dust(force = TRUE) // NOVA EDIT CHANGE - ORIGINAL: consumed_mob.dust(force = TRUE)
