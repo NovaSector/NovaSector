@@ -43,7 +43,7 @@
 /datum/quirk/heritage/biology/human
 	name = "Indomitable Human Spirit"
 	desc = "You have a human's brain. When you're wounded, your adrenaline lasts longer than other species'."
-	icon = FA_ICON_PERSON_BURST
+	icon = FA_ICON_HEART_PULSE
 	source_species = /datum/species/human
 	counts_as_species = FALSE
 	organ_slots = list(ORGAN_SLOT_BRAIN)
