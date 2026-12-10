@@ -512,6 +512,7 @@
 	name = "Frayed Wiring"
 	desc = "Internal wiring has suffered a slight abrasion, causing a slow electrical fault that will intensify over time."
 	occur_text = "lets out a few sparks, as a few frayed wires stick out"
+	attack_trigger_message = "sending out a few sparks as frayed wires stick out"
 	examine_desc = "has a few frayed wires sticking out"
 	treat_text = "Replacing of damaged wiring, though repairs via wirecutting instruments or sutures may suffice, albeit at limited efficiency. In case of emergency, \
 				subject may be subjected to high temperatures to allow solder to reset."
@@ -556,6 +557,7 @@
 	name = "Severed Conduits"
 	desc = "A number of wires have been completely cut, resulting in electrical faults that will intensify at a worrying rate."
 	occur_text = "sends some electrical fiber in the direction of the blow, beginning to profusely spark"
+	attack_trigger_message = "sending electrical fiber flying and leaving it sparking profusely"
 	examine_desc = "has multiple severed wires visible to the outside"
 	treat_text = "Containment of damaged wiring via gauze, then application of fresh wiring/sutures, or resetting of displaced wiring via wirecutter/retractor."
 
@@ -599,6 +601,7 @@
 	name = "Systemic Fault"
 	desc = "A significant portion of the power distribution network has been cut open, resulting in massive power loss and runaway electrocution."
 	occur_text = "lets out a violent \"zhwarp\" sound as angry electric arcs attack the surrounding air"
+	attack_trigger_message = "unleashing angry electric arcs with a violent \"zhwarp\""
 	examine_desc = "has lots of mauled wires sticking out"
 	treat_text = "Immediate securing via gauze, followed by emergency cable replacement and securing via wirecutters or retractor. \
 		If the fault has become uncontrollable, extreme heat therapy is recommended."

@@ -97,7 +97,7 @@
 	if(!CONFIG_GET(flag/disable_sm_dusting))
 		to_chat(jedi, span_userdanger("That was a really dense idea. Your body suddenly erupts in unbearable heat!"))
 		jedi.investigate_log("was superheated by touching [src] with telekinesis.", INVESTIGATE_DEATHS)
-		jedi.apply_damage(600, BURN, spread_damage = TRUE)
+		jedi.apply_damage(600, BURN, damage_flags = DAMAGE_SPREAD)
 		jedi.become_husk(BURN)
 		return COMPONENT_CANCEL_ATTACK_CHAIN
 	// NOVA EDIT ADDITION END
