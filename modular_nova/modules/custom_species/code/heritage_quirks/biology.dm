@@ -40,6 +40,14 @@
 	source_species = /datum/species/dwarf
 	granted_traits = list(TRAIT_DWARF, TRAIT_SNOB)
 
+/datum/quirk/heritage/biology/human
+	name = "Indomitable Human Spirit"
+	desc = "You have a human's brain. When you're wounded, your adrenaline lasts longer than other species'."
+	icon = FA_ICON_PERSON_BURST
+	source_species = /datum/species/human
+	counts_as_species = FALSE
+	organ_slots = list(ORGAN_SLOT_BRAIN)
+
 /datum/quirk/heritage/biology/tajaran_instincts
 	name = "Tajaran Instincts"
 	desc = "You have a Tajaran's sharp fangs and cat instincts. You hate getting wet, and dogs hate you."

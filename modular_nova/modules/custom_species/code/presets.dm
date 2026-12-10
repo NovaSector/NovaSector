@@ -4,6 +4,7 @@
 /datum/species_preset/human
 	name = "Human"
 	legacy_species_type = /datum/species/human
+	heritage_quirks = list(/datum/quirk/heritage/biology/human)
 
 /datum/species_preset/humanoid
 	name = "Humanoid"
