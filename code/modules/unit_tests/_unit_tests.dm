@@ -385,12 +385,18 @@
 #include "~nova\accessory_layers.dm"
 #include "~nova\augment_items.dm"
 #include "~nova\automapper.dm"
+#include "~nova\custom_species_hooks.dm"
+#include "~nova\custom_species_migration.dm"
 #include "~nova\digi_underclothes.dm"
+#include "~nova\heritage_quirks.dm"
+#include "~nova\limb_styles.dm"
 #include "~nova\liver_nova.dm"
 #include "~nova\neuroware_chips.dm"
 #include "~nova\opposing_force.dm"
 #include "~nova\player_homes.dm"
 #include "~nova\shuttle.dm"
+#include "~nova\species_presets.dm"
+#include "~nova\typing_bubble.dm"
 // NOVA EDIT END
 // END_INCLUDE
 #ifdef REFERENCE_TRACKING_DEBUG //Don't try and parse this file if ref tracking isn't turned on. IE: don't parse ref tracking please mr linter

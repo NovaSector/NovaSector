@@ -77,7 +77,7 @@
 		head = /obj/item/clothing/head/helmet/space/plasmaman
 		r_hand = /obj/item/tank/internals/plasmaman/belt/full
 		internals_slot = ITEM_SLOT_HANDS
-	if(isvox(tarkon) || isvoxprimalis(tarkon))
+	if(tarkon.species_breathes_nitrogen())
 		r_hand = /obj/item/tank/internals/nitrogen/belt/full
 		mask = /obj/item/clothing/mask/breath/vox
 		internals_slot = ITEM_SLOT_HANDS

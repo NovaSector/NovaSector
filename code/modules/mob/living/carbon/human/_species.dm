@@ -1976,10 +1976,10 @@ GLOBAL_LIST_EMPTY(features_by_species)
 	if(!ignore_digi && ((new_species.digitigrade_customization == DIGITIGRADE_OPTIONAL && target.dna.features[FEATURE_LEGS] == DIGITIGRADE_LEGS) || new_species.digitigrade_customization == DIGITIGRADE_FORCED))
 		var/obj/item/bodypart/leg/right/r_leg = new_species.bodypart_overrides[BODY_ZONE_R_LEG]
 		if(r_leg)
-			new_bodypart_overrides[BODY_ZONE_R_LEG] = initial(r_leg.digitigrade_type)
+			new_bodypart_overrides[BODY_ZONE_R_LEG] = initial(r_leg.digitigrade_type) || r_leg // Legs with no digitigrade version stay as they are, rather than being deleted
 		var/obj/item/bodypart/leg/left/l_leg = new_species.bodypart_overrides[BODY_ZONE_L_LEG]
 		if(l_leg)
-			new_bodypart_overrides[BODY_ZONE_L_LEG] = initial(l_leg.digitigrade_type)
+			new_bodypart_overrides[BODY_ZONE_L_LEG] = initial(l_leg.digitigrade_type) || l_leg
 	// NOVA EDIT ADDITION END
 	for(var/obj/item/bodypart/old_part as anything in target.get_bodyparts())
 		if((old_part.change_exempt_flags & BP_BLOCK_CHANGE_SPECIES) || (old_part.bodypart_flags & BODYPART_IMPLANTED))

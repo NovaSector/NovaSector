@@ -261,11 +261,18 @@ function SpeciesPageInner(props: SpeciesPageInnerProps) {
   const { act, data } = useBackend<PreferencesMenuData>();
   const setSpecies = createSetPreference(act, 'species');
 
-  const species: [string, Species][] = Object.entries(props.species).map(
-    ([species, data]) => {
-      return [species, data];
-    },
+  // NOVA EDIT CHANGE START - Unlisted species (custom, with its flag off) only show for characters who already have them
+  // ORIGINAL: const species: [string, Species][] = Object.entries(props.species).map(
+  // ORIGINAL:   ([species, data]) => {
+  // ORIGINAL:     return [species, data];
+  // ORIGINAL:   },
+  // ORIGINAL: );
+  const species: [string, Species][] = Object.entries(props.species).filter(
+    ([speciesKey, speciesData]) =>
+      !speciesData.unlisted ||
+      speciesKey === data.character_preferences.misc.species,
   );
+  // NOVA EDIT CHANGE END
 
   // Humans are always the top of the list
   const humanIndex = species.findIndex(([species]) => species === 'human');

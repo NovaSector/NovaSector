@@ -480,7 +480,7 @@
 	//NOVA EDIT BEGIN
 	if(allowed_species && ishuman(user))
 		var/mob/living/carbon/human/sender = user
-		if(sender.dna.species.type in allowed_species)
+		if(sender.dna.get_effective_species_type() in allowed_species)
 			return TRUE
 		else
 			return FALSE
