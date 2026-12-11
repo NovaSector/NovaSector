@@ -112,7 +112,7 @@
 	var/high_message = pick("You feel euphoric.", "You feel on top of the world.")
 	if(SPT_PROB(2.5, seconds_per_tick))
 		to_chat(affected_mob, span_notice("[high_message]"))
-	affected_mob.add_mood_event("smacked out", /datum/mood_event/narcotic_heavy, name)
+	affected_mob.add_mood_event("smacked out", /datum/mood_event/narcotic/heavy, name)
 	var/need_mob_update
 	need_mob_update += affected_mob.adjust_brute_loss(-0.1 * seconds_per_tick * metabolization_ratio, updating_health = FALSE) //can be used as a (shitty) painkiller
 	need_mob_update += affected_mob.adjust_fire_loss(-0.1 * seconds_per_tick * metabolization_ratio, updating_health = FALSE)

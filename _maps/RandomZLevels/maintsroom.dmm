@@ -8555,7 +8555,7 @@
 /turf/open/floor/plating/rust,
 /area/awaymission/caves/maintsroom)
 "CX" = (
-/obj/effect/rune/apocalypse,
+/obj/effect/rune/narsie,
 /mob/living/basic/cult/magic/elite/fireball{
 	death_loot = list(/obj/item/sharpener/cult);
 	ai_controller = /datum/ai_controller/basic_controller/skeleton
