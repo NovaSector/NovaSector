@@ -96,6 +96,7 @@
 	greyscale_colors = "#2B2B31#EEEEEE"
 	female_sprite_flags = FEMALE_UNIFORM_TOP_ONLY
 	alternate_worn_layer = UNDER_SUIT_LAYER
+	can_adjust = TRUE
 	flags_1 = IS_PLAYER_COLORABLE_1
 
 /obj/item/clothing/under/costume/nova/maid_uniform_alt
