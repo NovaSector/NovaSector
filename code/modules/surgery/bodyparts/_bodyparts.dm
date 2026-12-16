@@ -1897,6 +1897,10 @@
 /obj/item/bodypart/proc/can_bleed()
 	SHOULD_BE_PURE(TRUE)
 
+	// NOVA EDIT ADDITION START - Synth bleeding: synth limbs don't bleed an organic owner's blood
+	if(synthetic_bleeding_only && owner && !HAS_TRAIT(owner, TRAIT_SYNTHETIC))
+		return FALSE
+	// NOVA EDIT ADDITION END
 	return ((biological_state & BIO_BLOODED) && (!owner || owner.can_bleed()))
 
 /**

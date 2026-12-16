@@ -18,6 +18,11 @@
 #define SYNTH_MEDIUM_BURN_MSG "charred"
 #define SYNTH_HEAVY_BURN_MSG "smoldering"
 
+/obj/item/bodypart
+	/// If TRUE, this limb can only bleed while its owner is synthetic (TRAIT_SYNTHETIC).
+	/// Synth limbs carry a synth's own fluids, so an organic owner shouldn't bleed their blood out through one.
+	var/synthetic_bleeding_only = FALSE
+
 // Synth bois!
 /obj/item/bodypart/head/synth
 	name = "android head"
@@ -48,6 +53,7 @@
 	heavy_burn_msg = SYNTH_HEAVY_BURN_MSG
 
 	biological_state = (BIO_ROBOTIC|BIO_BLOODED)
+	synthetic_bleeding_only = TRUE
 
 	damage_examines = list(
 		BRUTE = ROBOTIC_BRUTE_EXAMINE_TEXT,
@@ -104,6 +110,7 @@
 	heavy_burn_msg = SYNTH_HEAVY_BURN_MSG
 
 	biological_state = (BIO_ROBOTIC|BIO_BLOODED)
+	synthetic_bleeding_only = TRUE
 
 	damage_examines = list(
 		BRUTE = ROBOTIC_BRUTE_EXAMINE_TEXT,
@@ -199,6 +206,7 @@
 	heavy_burn_msg = SYNTH_HEAVY_BURN_MSG
 
 	biological_state = (BIO_ROBOTIC|BIO_JOINTED|BIO_BLOODED)
+	synthetic_bleeding_only = TRUE
 
 	damage_examines = list(
 		BRUTE = ROBOTIC_BRUTE_EXAMINE_TEXT,
@@ -254,6 +262,7 @@
 	heavy_burn_msg = SYNTH_HEAVY_BURN_MSG
 
 	biological_state = (BIO_ROBOTIC|BIO_JOINTED|BIO_BLOODED)
+	synthetic_bleeding_only = TRUE
 
 	damage_examines = list(
 		BRUTE = ROBOTIC_BRUTE_EXAMINE_TEXT,
@@ -309,6 +318,7 @@
 	heavy_burn_msg = SYNTH_HEAVY_BURN_MSG
 
 	biological_state = (BIO_ROBOTIC|BIO_JOINTED|BIO_BLOODED)
+	synthetic_bleeding_only = TRUE
 
 	damage_examines = list(
 		BRUTE = ROBOTIC_BRUTE_EXAMINE_TEXT,
@@ -364,6 +374,7 @@
 	heavy_burn_msg = SYNTH_HEAVY_BURN_MSG
 
 	biological_state = (BIO_ROBOTIC|BIO_JOINTED|BIO_BLOODED)
+	synthetic_bleeding_only = TRUE
 
 	damage_examines = list(
 		BRUTE = ROBOTIC_BRUTE_EXAMINE_TEXT,
