@@ -49,7 +49,7 @@
 	/// Pick the icon file pair once - none of this depends on per-layer counter.
 	var/icon/base_file = worn_icon
 	var/icon/base_file_64x = worn_icon_64x
-	var/is_teshari = istype(user.dna.species, /datum/species/teshari)
+	var/is_teshari = isteshari(user)
 	if(use_skintone && draw_color == color)
 		base_file = skintone_worn_icon
 		base_file_64x = skintone_worn_icon_64x

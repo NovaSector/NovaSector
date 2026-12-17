@@ -53,6 +53,13 @@
 	relevant_inherent_trait = TRAIT_USES_SKINTONES
 
 /datum/preference/toggle/skin_tone_toggle/apply_to_human(mob/living/carbon/human/target, value, datum/preferences/preferences)
+	// Custom species keep the limbs they picked. Saved in DNA so that copies of this body keep the same coloring.
+	if(target.dna.species.uses_heritage)
+		target.dna.features[FEATURE_CUSTOM_MUTANT_SKIN] = !value
+		if(!value)
+			REMOVE_TRAIT(target, TRAIT_USES_SKINTONES, SPECIES_TRAIT)
+			ADD_TRAIT(target, TRAIT_MUTANT_COLORS, SPECIES_TRAIT)
+		return TRUE
 	if (is_accessible(preferences) && !value)
 		REMOVE_TRAIT(target, TRAIT_USES_SKINTONES, SPECIES_TRAIT)
 		ADD_TRAIT(target, TRAIT_MUTANT_COLORS, SPECIES_TRAIT)
@@ -925,12 +932,13 @@
 	icon_with_hair.scale(32, 32)
 	return icon_with_hair
 
+// Non-podders don't need pod hair.
 /datum/preference/choiced/mutant_choice/pod_hair/is_part_enabled(datum/preferences/preferences)
-	return TRUE
+	return istype(preferences.get_identity_species(), /datum/species/pod)
 
 /datum/preference/choiced/mutant_choice/pod_hair/apply_to_human(mob/living/carbon/human/target, value, datum/preferences/preferences)
-	var/species_path = preferences?.read_preference(/datum/preference/choiced/species)
-	if(!ispath(species_path, /datum/species/pod)) // This is what we do so it doesn't show up on non-podpeople.
+	var/datum/species/identity = preferences?.get_identity_species()
+	if(!istype(identity, /datum/species/pod))
 		return
 
 	return ..()

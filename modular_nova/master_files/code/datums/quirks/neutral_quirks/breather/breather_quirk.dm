@@ -1,5 +1,6 @@
 /datum/quirk/item_quirk/breather
 	abstract_type = /datum/quirk/item_quirk/breather
+	heritage_quirk = TRUE
 	icon = FA_ICON_MASK_VENTILATOR
 	///the message that will show up when the quirk is gained or the round starts
 	var/alert_text = "Be sure to equip your breathing apparatus, or you may end up choking!"
@@ -9,6 +10,8 @@
 	var/obj/item/clothing/mask/breathing_mask = /obj/item/clothing/mask/gas/glass
 	///the tank of gas that will be supplied once
 	var/obj/item/breathing_tank = /obj/item/tank/internals/emergency_oxygen/engi
+	///the tank that replaces the default one in their survival box, can be none
+	var/obj/item/tank/survival_box_tank
 	///this stores the old lungs so we can grant them on removal of the quirk
 	var/obj/item/organ/lungs/old_lungs
 
@@ -41,6 +44,10 @@
 		alert_text,
 		notify_player = TRUE,
 	)
+
+	if(survival_box_tank)
+		var/obj/item/storage/box/survival/survival_box = locate() in quirk_holder.get_all_contents()
+		survival_box?.replace_default_tank(survival_box_tank)
 
 	// always update lungs to respect the quirk, even if the organ isn't from roundstart
 	RegisterSignal(quirk_holder, COMSIG_CARBON_GAIN_ORGAN, PROC_REF(on_gain_organ))

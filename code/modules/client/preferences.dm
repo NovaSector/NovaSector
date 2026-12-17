@@ -183,6 +183,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 		tainted_character_profiles = FALSE
 	//NOVA EDIT ADDITION BEGIN
 	data["preview_selection"] = preview_pref
+	data["show_quirk_items"] = show_quirk_items
 	data["erp_pref"] = read_preference(/datum/preference/toggle/master_erp_preferences)
 	data["erp_belly_pref"] = read_preference(/datum/preference/toggle/erp/belly_master)
 	data["quirk_points_enabled"] = !CONFIG_GET(flag/disable_quirk_points)
@@ -315,6 +316,11 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			preview_pref = params["updated_preview"]
 			character_preview_view.update_body()
 			previous_preview_pref = preview_pref
+			return TRUE
+
+		if("toggle_quirk_items")
+			show_quirk_items = !show_quirk_items
+			character_preview_view.update_body()
 			return TRUE
 
 		if ("open_food")
@@ -472,6 +478,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	else
 		body.wipe_state()
 
+	body.show_quirk_items = preferences.show_quirk_items // NOVA EDIT ADDITION - Quirk item preview toggle
 	appearance = preferences.render_new_preview_appearance(body, show_job_clothes)
 
 	// NOVA EDIT ADDITION BEGIN: Better character preview
@@ -582,7 +589,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	for(var/quirk_name in all_quirks)
 		var/quirk_path = SSquirks.quirks[quirk_name]
 		var/datum/quirk/quirk_prototype = SSquirks.quirk_prototypes[quirk_path]
-		if(!quirk_prototype.is_species_appropriate(species_type))
+		if(!quirk_prototype.can_be_taken_by(src, species_type)) // NOVA EDIT CHANGE - Custom species heritage - ORIGINAL: if(!quirk_prototype.is_species_appropriate(species_type))
 			all_quirks -= quirk_name
 			LAZYADD(quirks_removed, quirk_name)
 	var/list/feedback

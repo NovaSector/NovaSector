@@ -15,3 +15,7 @@
 		return TRUE
 	else
 		return FALSE
+
+// Hemophages made with the custom species get the trait from their heritage
+/datum/quirk/masquerade_food/can_be_taken_by(datum/preferences/preferences, datum/species/mob_species)
+	return ..() || preferences.has_heritage_trait(TRAIT_DRINKS_BLOOD, mob_species)

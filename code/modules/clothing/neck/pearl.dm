@@ -86,7 +86,7 @@
 			real_tail.Insert(user, TRUE)
 
 	clear_mood_events(user)
-	user.dna.species.bodypart_overrides = GLOB.species_prototypes[user.dna.species.type].bodypart_overrides.Copy()
+	user.dna.species.reset_bodypart_overrides(user) // NOVA EDIT CHANGE - Custom species - ORIGINAL: user.dna.species.bodypart_overrides = GLOB.species_prototypes[user.dna.species.type].bodypart_overrides.Copy()
 	user.regenerate_icons()
 	update_healthdoll(user)
 

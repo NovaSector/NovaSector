@@ -168,8 +168,7 @@
 //This returns a list of jobs that are unavailable for the player's current species
 /datum/preference_middleware/jobs/proc/get_unavailable_jobs_for_species()
 	var/static/list/cached_unavailable_jobs = list()
-	var/datum/species/species = preferences.read_preference(/datum/preference/choiced/species)
-	var/species_id = species::id
+	var/species_id = preferences.get_species_identity_id()
 
 	if (cached_unavailable_jobs[species_id])
 		return cached_unavailable_jobs[species_id]

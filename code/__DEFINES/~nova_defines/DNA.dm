@@ -110,6 +110,14 @@
 #define FEATURE_NECK_ACCESSORY "neck_acc"
 #define FEATURE_GHOUL_COLOR "ghoulcolor"
 #define FEATURE_WINGS_FUNCTIONAL "wings_functional"
+/// The id of the `/datum/species_preset` this mob's heritage is. Only meaningful for species with `uses_heritage`.
+#define FEATURE_HERITAGE "heritage"
+/// The heritage quirk typepaths of a custom species mob, as text separated by semicolons. Text because `copy_dna()` only shallow copies features.
+#define FEATURE_HERITAGE_QUIRKS "heritage_quirks"
+/// The limb style a custom species mob has in the given body zone. One flat key per zone, because `copy_dna()` only shallow copies features.
+#define FEATURE_CUSTOM_LIMB(zone) "custom_limb_[zone]"
+/// TRUE if a custom species mob colors its skin with mutant colors instead of a skin tone.
+#define FEATURE_CUSTOM_MUTANT_SKIN "custom_mutant_skin"
 
 // Synth parts
 #define FEATURE_SYNTH_ANTENNA "ipc_antenna"
@@ -165,6 +173,7 @@
 //Species IDs. If you wanna look at tg's species ID defines, go look in the *other* DNA.dm file
 #define SPECIES_AKULA "akula"
 #define SPECIES_AQUATIC "aquatic"
+#define SPECIES_CUSTOM "custom"
 #define SPECIES_DWARF "dwarf"
 #define SPECIES_HUMANOID "humanoid"
 #define SPECIES_INSECT "insect"

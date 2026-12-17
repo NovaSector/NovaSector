@@ -26,6 +26,8 @@
 	var/needs_update = TRUE
 
 	var/arousal_preview = AROUSAL_NONE
+	/// Whether the character preview shows items given by quirks
+	var/show_quirk_items = FALSE
 
 	// BACKGROUND STUFF
 	var/general_record = ""

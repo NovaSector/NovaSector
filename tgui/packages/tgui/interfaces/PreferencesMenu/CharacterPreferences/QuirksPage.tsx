@@ -29,9 +29,11 @@ function getColorValueClass(quirk: Quirk) {
     return 'positive';
   } else if (quirk.value < 0) {
     return 'negative';
-    // NOVA EDIT ADDITION BEGIN - Purple ERP quirks
+    // NOVA EDIT ADDITION BEGIN - Purple ERP quirks, teal heritage quirks
   } else if (quirk.erp_quirk) {
     return 'erp_quirk';
+  } else if (quirk.heritage_quirk) {
+    return 'heritage_quirk';
     // NOVA EDIT ADDITION END
   } else {
     return 'neutral';
@@ -342,7 +344,12 @@ function QuirkPage() {
     points_enabled: pointsEnabled,
   } = server_data.quirks;
 
-  const quirks = Object.entries(quirkInfo);
+  // NOVA EDIT CHANGE START - Heritage quirks are picked on the Body Builder's Heritage tab, not here
+  // ORIGINAL: const quirks = Object.entries(quirkInfo);
+  const quirks = Object.entries(quirkInfo).filter(
+    ([_, quirk]) => !quirk.heritage_quirk,
+  );
+  // NOVA EDIT CHANGE END
   quirks.sort(([_, quirkA], [__, quirkB]) => {
     if (quirkA.value === quirkB.value) {
       return quirkA.name > quirkB.name ? 1 : -1;

@@ -44,14 +44,24 @@
 
 /datum/species/hemophage/on_species_gain(mob/living/carbon/human/new_hemophage, datum/species/old_species, pref_load, regenerate_icons)
 	. = ..()
+	grant_hemophage_body(new_hemophage)
+
+
+/datum/species/hemophage/on_species_loss(mob/living/carbon/human/former_hemophage, datum/species/new_species, pref_load)
+	. = ..()
+	remove_hemophage_body(former_hemophage)
+
+
+/// Sets up a hemophage's blood. Also used by the Hemophage Biology heritage quirk.
+/datum/species/hemophage/proc/grant_hemophage_body(mob/living/carbon/human/new_hemophage)
 	to_chat(new_hemophage, HEMOPHAGE_SPAWN_TEXT)
 	new_hemophage.set_blood_volume(BLOOD_VOLUME_ROUNDSTART_HEMOPHAGE)
 	MODIFY_PHYSIOLOGY(new_hemophage, PHYS_COEFF_BLEED, HEMOPHAGE_BLEED_MOD)
 	new_hemophage.update_body()
 
 
-/datum/species/hemophage/on_species_loss(mob/living/carbon/human/former_hemophage, datum/species/new_species, pref_load)
-	. = ..()
+/// Undoes `grant_hemophage_body()`.
+/datum/species/hemophage/proc/remove_hemophage_body(mob/living/carbon/human/former_hemophage)
 	former_hemophage.set_blood_volume(BLOOD_VOLUME_NORMAL)
 	MODIFY_PHYSIOLOGY(former_hemophage, PHYS_COEFF_BLEED, 1 / HEMOPHAGE_BLEED_MOD)
 	former_hemophage.update_body()
