@@ -131,3 +131,31 @@
       2 hands
   - qol: If you have multiple valid stack targets in your hand, it will try to stack
       the smallest one or pick randomly
+2026-12-17:
+  DeliciousPlushie:
+  - bugfix: fixed position_indicators' plane didn't changed after z-level changed
+  Glamyrio:
+  - bugfix: Ghosts can't more picking up the launchpad briefcases
+  Melbert:
+  - qol: ERTs members now have full names, and gain their titles through their ID
+      card's honorifics
+  - rscadd: Traitors can buy landmines
+  - rscadd: Landmines are now items; they can be picked up, stored, thrown, attacked...
+      but be careful doing any of the above while they're armed.
+  Onlinegirlfriend, Vect0r:
+  - rscadd: turkeys (gobble gobble)
+  PapaMichael:
+  - bugfix: Admins removing antag status from players cleans up its effects more robustly
+  - admin: Added a button to the traitor panel to reassign a player's antag status
+      to a random eligible player.
+  - bugfix: Rust Charge no longer makes you immune to all damage forever if you use
+      it a certain way
+  Thunder12345:
+  - bugfix: 'Metastation: Trash ejected from the disposals mass driver and xenobio
+      will no longer be blocked by grilles.'
+  tontyGH:
+  - refactor: Cyborg inventories got refactored. Report any issues to the GitHub.
+  - bugfix: Cyborgs can cycle through their modules with Swap Left/Right keybinds
+  - rscdel: Cyborg no longer has a bespoke "drop item" keybind.
+  trexter5555:
+  - map: expanded botany on tramstation a little bit and added some missing stuff
