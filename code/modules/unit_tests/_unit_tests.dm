@@ -396,6 +396,7 @@
 #include "~nova\player_homes.dm"
 #include "~nova\shuttle.dm"
 #include "~nova\species_presets.dm"
+#include "~nova\synth_bleeding.dm"
 #include "~nova\typing_bubble.dm"
 // NOVA EDIT END
 // END_INCLUDE

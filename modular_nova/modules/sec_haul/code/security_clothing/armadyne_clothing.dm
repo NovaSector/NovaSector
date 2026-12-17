@@ -152,6 +152,7 @@
 
 /datum/outfit/armadyne_security/commander
 	name = "Armadyne Corporate Security Commander"
+	id_trim = /datum/id_trim/centcom/armadyne/security/commander
 
 	ears = /obj/item/radio/headset/headset_sec/alt
 	uniform = /obj/item/clothing/under/rank/security/armadyne/tactical
@@ -174,6 +175,17 @@
 	l_pocket = /obj/item/megaphone/command
 	id = /obj/item/card/id/advanced/armadyne/security
 
+
+/datum/outfit/armadyne_security/post_equip(mob/living/carbon/human/equipped, visuals_only = FALSE)
+	if(visuals_only)
+		return
+	var/obj/item/card/id/id_card = equipped.wear_id
+	if(!istype(id_card))
+		return
+	id_card.registered_name = equipped.real_name
+	id_card.force_trim_honorific()
+	id_card.update_label()
+	id_card.update_icon()
 
 /datum/outfit/armadyne_security/high_alert
 	name = "Armadyne Corporate Security (High Alert)"
@@ -221,6 +233,12 @@
 /datum/id_trim/centcom/armadyne/security
 	assignment = "Armadyne Corporate Security Detail"
 	trim_state = "trim_ert_commander"
+	// Worn by the security outfits' post_equip(), so the title shows as "Security Smith"
+	honorifics = list("Security")
+	honorific_positions = HONORIFIC_POSITION_LAST
+
+/datum/id_trim/centcom/armadyne/security/commander
+	honorifics = list("Commander")
 
 /obj/item/card/id/advanced/armadyne/agent
 	trim = /datum/id_trim/centcom/armadyne/agent

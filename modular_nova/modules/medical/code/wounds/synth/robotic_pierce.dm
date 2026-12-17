@@ -17,6 +17,7 @@
 	name = "Punctured Capacitor"
 	desc = "A major capacitor has been broken open, causing slow but noticable electrical damage."
 	occur_text = "shoots out a short stream of sparks"
+	attack_trigger_message = "shooting out a short stream of sparks"
 	examine_desc = "is shuddering gently, movements a little weak"
 	treat_text = "Replacing of damaged wiring, though repairs via wirecutting instruments or sutures may suffice, albeit at limited efficiency. In case of emergency, \
 				subject may be subjected to high temperatures to allow solder to reset."
@@ -61,6 +62,7 @@
 	name = "Penetrated Transformer"
 	desc = "A major transformer has been pierced, causing slow-to-progess but eventually intense electrical damage."
 	occur_text = "sputters and goes limp for a moment as it ejects a stream of sparks"
+	attack_trigger_message = "making it sputter and go limp as it ejects a stream of sparks"
 	examine_desc = "is shuddering significantly, its servos briefly giving way in a rythmic pattern"
 	treat_text = "Containment of damaged wiring via gauze, then application of fresh wiring/sutures, or resetting of displaced wiring via wirecutter/retractor."
 
@@ -104,6 +106,7 @@
 	name = "Ruptured PSU"
 	desc = "The local PSU of this limb has suffered a core rupture, causing a progressive power failure that will slowly intensify into massive electrical damage."
 	occur_text = "flashes with radiant blue, emitting a noise not unlike a Jacob's Ladder"
+	attack_trigger_message = "making it flash radiant blue with a noise not unlike a Jacob's Ladder"
 	examine_desc = "'s PSU is visible, with a sizable hole in the center"
 	treat_text = "Immediate securing via gauze, followed by emergency cable replacement and securing via wirecutters or hemostat. \
 		If the fault has become uncontrollable, extreme heat therapy is recommended."

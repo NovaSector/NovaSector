@@ -207,6 +207,12 @@
 /obj/item/clothing/suit/armor/riot
 	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION
 
+/obj/item/clothing/suit/armor/riot/knight
+	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION
+
+/obj/item/clothing/suit/armor/riot/knight/warlord
+	supports_variations_flags = NONE // No digitigrade sprite
+
 /obj/item/clothing/suit/hooded/explorer
 	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION
 	bodyshapes_with_variations = NONE

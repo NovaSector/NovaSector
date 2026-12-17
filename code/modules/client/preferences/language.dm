@@ -4,6 +4,12 @@
 	savefile_identifier = PREFERENCE_CHARACTER
 	should_generate_icons = TRUE
 	should_update_preview = FALSE
+	/// Languages always available regardless of roundstart species choices
+	var/list/bonus_languages = list(
+		/datum/language/spinwarder,
+		/datum/language/uncommon,
+		/datum/language/common, // NOVA EDIT ADDITION - Lets you select common
+	)
 
 /datum/preference/choiced/language/create_default_value()
 	return "Random"
@@ -26,22 +32,14 @@
 	return unknown
 
 /datum/preference/choiced/language/init_possible_values()
-	var/list/values = list()
-
 	if(!GLOB.uncommon_roundstart_languages.len)
 		generate_selectable_species_and_languages()
 
-	values += "Random"
-	//we add uncommon as it's foreigner-only.
-	values += /datum/language/uncommon::name
-	values += /datum/language/common::name // NOVA EDIT ADDITION - Lets you select common
+	var/list/languages = list()
+	for(var/datum/language/language_type as anything in GLOB.uncommon_roundstart_languages | bonus_languages)
+		languages |= language_type::name
 
-	for(var/datum/language/language_type as anything in GLOB.uncommon_roundstart_languages)
-		if(initial(language_type.name) in values)
-			continue
-		values += initial(language_type.name)
-
-	return values
+	return list("Random") + sortTim(languages, GLOBAL_PROC_REF(cmp_text_asc))
 
 /datum/preference/choiced/language/apply_to_human(mob/living/carbon/human/target, value, datum/preferences/preferences)
 	return

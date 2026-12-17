@@ -144,7 +144,7 @@
 	desc = "This module can create a chameleon projector and additional stealth landmines at the user's liking."
 	dispense_type = /obj/item/chameleon
 	cooldown_time = 10 SECONDS
-	new_dispense_type = /obj/item/minespawner/ancient_milsim
+	new_dispense_type = /obj/item/mine/explosive/light/ancient_milsim
 	new_cooldown_time = 10 SECONDS
 
 /obj/item/mod/module/dispenser/ancient_milsim/marksman

@@ -109,6 +109,8 @@ DEFINE_BITFIELD(no_equip_flags, list(
 #define HIDEBELT (1<<14)
 ///hides antennae
 #define HIDEANTENNAE (1<<15)
+///hides tails
+#define HIDETAIL (1<<16)
 
 //Bitflags for hair appendage zones
 #define HAIR_APPENDAGE_FRONT (1<<0)
@@ -123,8 +125,8 @@ DEFINE_BITFIELD(no_equip_flags, list(
 //NOVA EDIT ADDITION: CUSTOM EAR TOGGLE FOR ANTHRO/ETC EAR SHOWING -
 /// Manually set this on items you want anthro ears to show on!
 #define SHOWSPRITEEARS (1<<15)
-/// Does this sprite hide the tail?
-#define HIDETAIL (1<<16)
+/// Always hides the tail, even under mesh. Separate from tg's HIDETAIL, which doesn't hide tails on Nova.
+#define HIDETAIL_NOVA (1<<20)
 /// Does this sprite also hide the spine on tails? Realistically only useful for the clothes that have a special tail overlay, like MODsuits
 #define HIDESPINE (1<<17)
 /// Does this sprite hide devious devices?

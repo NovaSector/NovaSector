@@ -146,7 +146,7 @@
 	if(!poor_target)
 		return ..()
 
-	poor_target.apply_damage(60 * levels, forced = TRUE)
+	poor_target.apply_damage(60 * levels, damage_flags = DAMAGE_FORCED|DAMAGE_NO_MULTIPLIERS)
 
 	if(istype(poor_target, /mob/living/carbon)) //If this mob is a carbon, break a few of their limbs
 		poor_target.take_bodypart_damage(40 * levels, wound_bonus = 5 * levels)

@@ -5,4 +5,4 @@
 	icon_state = "blueshield_scanner"
 
 /obj/item/sensor_device/blueshield/attack_self(mob/user)
-	GLOB.blueshield_crewmonitor.show(user,src)
+	GLOB.blueshield_crewmonitor.show(user, src, has_map = FALSE)

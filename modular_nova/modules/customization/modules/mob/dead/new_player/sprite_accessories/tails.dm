@@ -15,7 +15,7 @@
 	if(wearer.owned_turf?.name == "tail")
 		return TRUE
 
-	if(wearer.obscured_slots & HIDETAIL)
+	if(wearer.obscured_slots & HIDETAIL_NOVA)
 		return TRUE
 
 /datum/sprite_accessory/tails/none

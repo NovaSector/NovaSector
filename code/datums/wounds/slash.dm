@@ -12,15 +12,16 @@
 	if(!limb.can_bleed())
 		return ..()
 
+	var/blood_noun = get_blood_noun() // NOVA EDIT ADDITION - Synth bleeding
 	switch(severity)
 		if(WOUND_SEVERITY_TRIVIAL)
-			return span_danger("It's leaking blood from a small [LOWER_TEXT(undiagnosed_name || name)].")
+			return span_danger("It's leaking [blood_noun] from a small [LOWER_TEXT(undiagnosed_name || name)].") // NOVA EDIT CHANGE - Synth bleeding - ORIGINAL: return span_danger("It's leaking blood from a small [LOWER_TEXT(undiagnosed_name || name)].")
 		if(WOUND_SEVERITY_MODERATE)
-			return span_warning("It's leaking blood from a [LOWER_TEXT(undiagnosed_name || name)].")
+			return span_warning("It's leaking [blood_noun] from a [LOWER_TEXT(undiagnosed_name || name)].") // NOVA EDIT CHANGE - Synth bleeding - ORIGINAL: return span_warning("It's leaking blood from a [LOWER_TEXT(undiagnosed_name || name)].")
 		if(WOUND_SEVERITY_SEVERE)
-			return span_boldwarning("It's leaking blood from a serious [LOWER_TEXT(undiagnosed_name || name)]!")
+			return span_boldwarning("It's leaking [blood_noun] from a serious [LOWER_TEXT(undiagnosed_name || name)]!") // NOVA EDIT CHANGE - Synth bleeding - ORIGINAL: return span_boldwarning("It's leaking blood from a serious [LOWER_TEXT(undiagnosed_name || name)]!")
 		if(WOUND_SEVERITY_CRITICAL)
-			return span_boldwarning("It's leaking blood from a major [LOWER_TEXT(undiagnosed_name || name)]!!")
+			return span_boldwarning("It's leaking [blood_noun] from a major [LOWER_TEXT(undiagnosed_name || name)]!!") // NOVA EDIT CHANGE - Synth bleeding - ORIGINAL: return span_boldwarning("It's leaking blood from a major [LOWER_TEXT(undiagnosed_name || name)]!!")
 
 /datum/wound/slash/wound_injury(datum/wound/old_wound, attack_direction)
 	var/obj/item/stack/medical/wrap/current_gauze = LAZYACCESS(limb.applied_items, LIMB_ITEM_GAUZE)
@@ -149,6 +150,7 @@
 		return BLOOD_FLOW_DECREASING
 	if(clot_rate < 0)
 		return BLOOD_FLOW_INCREASING
+	return BLOOD_FLOW_STEADY // NOVA EDIT ADDITION - Synth bleeding - really? how long has this been a thing ;_;
 
 /datum/wound/slash/flesh/handle_process(seconds_per_tick)
 	if (!victim || HAS_TRAIT(victim, TRAIT_STASIS))
@@ -313,6 +315,7 @@
 	treat_text_short = "Apply bandaging or suturing."
 	examine_desc = "has an open cut"
 	occur_text = "is cut open, slowly leaking blood"
+	attack_trigger_message = "drawing blood with a cut"
 	sound_effect = 'sound/effects/wounds/blood1.ogg'
 	severity = WOUND_SEVERITY_MODERATE
 	initial_flow = 1.75
@@ -328,6 +331,7 @@
 /datum/wound/slash/flesh/moderate/update_descriptions()
 	if(!limb.can_bleed())
 		occur_text = "is cut open"
+		attack_trigger_message = "opening a cut"
 
 /datum/wound_pregen_data/flesh_slash/abrasion
 	abstract = FALSE
@@ -345,6 +349,7 @@
 	treat_text_short = "Apply bandaging, suturing, clotting agents, or cauterization."
 	examine_desc = "has a severe cut"
 	occur_text = "is ripped open, veins spurting blood"
+	attack_trigger_message = "ripping open a cut, veins spurting blood"
 	sound_effect = 'sound/effects/wounds/blood2.ogg'
 	severity = WOUND_SEVERITY_SEVERE
 	initial_flow = 2.75
@@ -369,6 +374,7 @@
 /datum/wound/slash/flesh/severe/update_descriptions()
 	if(!limb.can_bleed())
 		occur_text = "is ripped open"
+		attack_trigger_message = "ripping open a cut"
 
 /datum/wound/slash/flesh/critical
 	name = "Weeping Avulsion"
@@ -379,6 +385,7 @@
 	treat_text_short = "Apply bandaging, suturing, clotting agents, or cauterization."
 	examine_desc = "is carved down to the bone, spraying blood wildly"
 	occur_text = "is torn open, spraying blood wildly"
+	attack_trigger_message = "tearing open a cut, spraying blood wildly"
 	sound_effect = 'sound/effects/wounds/blood3.ogg'
 	severity = WOUND_SEVERITY_CRITICAL
 	initial_flow = 3.75
@@ -396,6 +403,7 @@
 /datum/wound/slash/flesh/critical/update_descriptions()
 	if (!limb.can_bleed())
 		occur_text = "is torn open"
+		attack_trigger_message = "tearing open a cut"
 
 /datum/wound_pregen_data/flesh_slash/avulsion
 	abstract = FALSE
@@ -424,6 +432,7 @@
 /datum/wound/slash/flesh/critical/cleave/update_descriptions()
 	if(!limb.can_bleed())
 		occur_text = "is ruptured"
+		attack_trigger_message = "rupturing a cut, spraying blood wildly"
 
 /datum/wound_pregen_data/flesh_slash/avulsion/clear
 	abstract = FALSE

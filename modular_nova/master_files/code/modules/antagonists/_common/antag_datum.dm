@@ -14,6 +14,14 @@
 	for(var/recipe_datum in antag_recipes)
 		owner.forget_crafting_recipe(recipe_datum)
 
+// Admin antag reassignment picks a random player, so it must respect the same opt-out and ban as dynamic's is_valid_candidate()
+/datum/antagonist/is_valid_reassign_target(mob/living/player)
+	if(!player.client?.prefs.read_preference(/datum/preference/toggle/be_antag))
+		return FALSE
+	if(is_banned_from(player.ckey, BAN_ANTAGONIST))
+		return FALSE
+	return ..()
+
 /datum/antagonist/ashwalker
 	antag_recipes = list(
 		/datum/crafting_recipe/bonesword,
