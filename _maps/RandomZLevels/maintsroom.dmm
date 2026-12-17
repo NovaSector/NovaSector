@@ -9086,7 +9086,7 @@
 	},
 /area/awaymission/caves/maintsroom)
 "EL" = (
-/obj/effect/mine/explosive,
+/obj/item/mine/explosive,
 /obj/item/stack/tile/iron,
 /turf/open/floor/iron,
 /area/awaymission/caves/maintsroom)
@@ -13056,7 +13056,7 @@
 /turf/open/floor/plating,
 /area/awaymission/caves/maintsroom)
 "RV" = (
-/obj/effect/mine/explosive,
+/obj/item/mine/explosive,
 /turf/open/floor/wood,
 /area/awaymission/caves/maintsroom)
 "RW" = (

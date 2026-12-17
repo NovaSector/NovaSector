@@ -2,6 +2,7 @@
 /datum/antagonist/traitor/marauder
 	name = "Marauder"
 	pref_flag = ROLE_MARAUDER
+	admin_reassignable = FALSE // on_gain() gives the owner the Marauder job and gear, which a random crew member shouldn't get
 	roundend_category = "Marauders"
 	preview_outfit = /datum/outfit/marauder_preview
 	show_to_ghosts = TRUE

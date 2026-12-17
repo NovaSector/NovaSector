@@ -16,6 +16,23 @@
 	. = ..()
 	access = SSid_access.get_region_access_list(list(REGION_CENTCOM, REGION_ALL_STATION))
 
+// Per-role titles for SolFed ERTs. Their outfits wear the first honorific (force_trim_honorific()), so the name shows as "Rifleman Smith"
+/datum/id_trim/solfed/espatier/rifleman
+	honorifics = list("Rifleman")
+	honorific_positions = HONORIFIC_POSITION_LAST
+
+/datum/id_trim/solfed/espatier/engineer
+	honorifics = list("Engineer")
+	honorific_positions = HONORIFIC_POSITION_LAST
+
+/datum/id_trim/solfed/espatier/corpsman
+	honorifics = list("Corpsman")
+	honorific_positions = HONORIFIC_POSITION_LAST
+
+/datum/id_trim/solfed/espatier/squad_leader
+	honorifics = list("Squad Leader")
+	honorific_positions = HONORIFIC_POSITION_LAST
+
 /// This is the Soft ERT variant of the solfed Officials
 /datum/id_trim/solfed/official
 	assignment = "SolFed Official"
@@ -24,6 +41,39 @@
 /datum/id_trim/solfed/official/New()
 	. = ..()
 	access = SSid_access.get_region_access_list(list(REGION_CENTCOM, REGION_ALL_STATION))
+
+/datum/id_trim/solfed/official/lead_auditor
+	honorifics = list("Lead Auditor")
+	honorific_positions = HONORIFIC_POSITION_LAST
+
+/datum/id_trim/solfed/official/auditor
+	honorifics = list("Auditor")
+	honorific_positions = HONORIFIC_POSITION_LAST
+
+/datum/id_trim/solfed/official/civil
+	honorifics = list("Civil Services Worker")
+	honorific_positions = HONORIFIC_POSITION_LAST
+
+/datum/id_trim/solfed/official/social
+	honorifics = list("Social Worker")
+	honorific_positions = HONORIFIC_POSITION_LAST
+
+// 911 responders. Atmos and EMT have their own trims below; these three shared the base SolFed trim
+/datum/id_trim/solfed/marshal
+	honorifics = list("Marshal")
+	honorific_positions = HONORIFIC_POSITION_LAST
+
+/datum/id_trim/solfed/swat
+	honorifics = list("S.W.A.T. Officer")
+	honorific_positions = HONORIFIC_POSITION_LAST
+
+/datum/id_trim/solfed/private
+	honorifics = list("Private")
+	honorific_positions = HONORIFIC_POSITION_LAST
+
+/datum/id_trim/solfed/atmos
+	honorifics = list("Adv. Atmospherics Technician")
+	honorific_positions = HONORIFIC_POSITION_LAST
 
 /datum/id_trim/solfed/atmos/New()
 	. = ..()
@@ -47,6 +97,10 @@
 		ACCESS_TECH_STORAGE,
 		ACCESS_TELEPORTER,
 		)
+
+/datum/id_trim/solfed/med
+	honorifics = list("EMT")
+	honorific_positions = HONORIFIC_POSITION_LAST
 
 /datum/id_trim/solfed/med/New()
 	. = ..()

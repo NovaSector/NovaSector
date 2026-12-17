@@ -339,7 +339,7 @@
 /turf/open/floor/iron/airless,
 /area/ruin/space/has_grav/shuttle8532engineering)
 "gI" = (
-/obj/effect/mine/explosive,
+/obj/item/mine/explosive,
 /obj/effect/decal/cleanable/blood,
 /turf/open/floor/iron/airless,
 /area/ruin/space/has_grav/shuttle8532cargohall)
@@ -881,7 +881,7 @@
 /turf/open/floor/iron/airless,
 /area/ruin/space/has_grav/shuttle8532engineering)
 "sR" = (
-/obj/effect/mine/explosive,
+/obj/item/mine/explosive,
 /obj/effect/mapping_helpers/burnt_floor,
 /turf/open/floor/iron/airless,
 /area/ruin/space/has_grav/shuttle8532researchbay)
@@ -1431,7 +1431,7 @@
 /turf/open/floor/iron/airless,
 /area/ruin/space/has_grav/shuttle8532crewquarters)
 "Di" = (
-/obj/effect/mine/explosive,
+/obj/item/mine/explosive,
 /turf/open/floor/iron/airless,
 /area/ruin/space/has_grav/shuttle8532researchbay)
 "Ds" = (

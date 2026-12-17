@@ -346,6 +346,7 @@ GLOBAL_LIST_INIT(call911_do_and_do_not, list(
 		ID_to_give.registered_name = human_to_equip.real_name
 		if(human_to_equip.age)
 			ID_to_give.registered_age = human_to_equip.age
+		ID_to_give.force_trim_honorific()
 		ID_to_give.update_label()
 		ID_to_give.update_icon()
 		human_to_equip.update_ID_card()
@@ -383,7 +384,7 @@ GLOBAL_LIST_INIT(call911_do_and_do_not, list(
 		/obj/item/beamout_tool = 1,
 	)
 
-	id_trim = /datum/id_trim/solfed
+	id_trim = /datum/id_trim/solfed/marshal
 
 /*
 *	ADVANCED ATMOSPHERICS
@@ -548,7 +549,7 @@ GLOBAL_LIST_INIT(call911_do_and_do_not, list(
 		/obj/item/beamout_tool = 1,
 	)
 
-	id_trim = /datum/id_trim/solfed
+	id_trim = /datum/id_trim/solfed/swat
 
 /datum/antagonist/ert/request_911/treason_destroyer
 	name = "Sol Federation Military"
@@ -595,7 +596,7 @@ GLOBAL_LIST_INIT(call911_do_and_do_not, list(
 		/obj/item/ammo_box/magazine/c40sol_rifle/standard = 4,
 	)
 
-	id_trim = /datum/id_trim/solfed
+	id_trim = /datum/id_trim/solfed/private
 
 /obj/item/solfed_reporter
 	name = "SolFed reporter"

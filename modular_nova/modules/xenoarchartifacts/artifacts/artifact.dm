@@ -115,8 +115,9 @@
 
 	else if(iscyborg(who_moved))
 		var/mob/living/silicon/robot/robot_mob = who_moved
-		if(istype(robot_mob.module_active, /obj/item/xenoarch/hammer))
-			item_interaction(robot_mob, robot_mob.module_active)
+		var/obj/item/active_module = robot_mob.get_active_held_item()
+		if(istype(active_module, /obj/item/xenoarch/hammer))
+			item_interaction(robot_mob, active_module)
 
 /**
  * Adds holomark to the boulder
