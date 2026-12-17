@@ -36,6 +36,14 @@
 /obj/item/card/id/advanced/centcom/station
 	wildcard_slots = WILDCARD_LIMIT_SILVER
 
+/// Wears the trim's first honorific, the same way /datum/outfit/centcom/post_equip() does for CentCom outfits.
+/// For ERT outfits that aren't CentCom ones. Call update_label() afterwards.
+/obj/item/card/id/proc/force_trim_honorific()
+	if(!LAZYLEN(trim?.honorifics))
+		return
+	chosen_honorific = LAZYACCESS(trim.honorifics, 1)
+	honorific_position = (trim.honorific_positions & HONORIFIC_POSITION_FIRST_FULL) || (trim.honorific_positions & HONORIFIC_POSITION_LAST)
+
 /obj/item/card/id/examine_more(mob/user)
 	. = ..()
 

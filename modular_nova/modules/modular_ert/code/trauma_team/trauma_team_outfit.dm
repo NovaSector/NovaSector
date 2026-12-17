@@ -26,6 +26,7 @@
 
 /datum/outfit/centcom/ert/medic/traumateam/leader //Very few differences, mostly just unique leader items - namely, a medbeam rather than a Veymed, a surgical implant, and a compact defib
 	name = "Trauma Team Leader"
+	id_trim = /datum/id_trim/centcom/ert/medical/ntrauma/leader
 	belt = /obj/item/defibrillator/compact/combat/loaded/nanotrasen
 	backpack_contents = list(
 		/obj/item/melee/baton/security/loaded ,\
@@ -58,6 +59,11 @@
 	assignment = "Trauma Team Specialist"
 	trim_state = "trim_highcleric"	//This is the CMO trim for the RPG Titles; considering it's 'angelic' sprite, it's fitting for these guardian angels
 	sechud_icon_state = SECHUD_SCRAMBLED
+	honorifics = list("Specialist")
+	honorific_positions = HONORIFIC_POSITION_LAST
+
+/datum/id_trim/centcom/ert/medical/ntrauma/leader
+	honorifics = list("Commander")
 
 /obj/item/card/id/advanced/centcom/ert/medical/ntrauma
 	registered_name = "Trauma Team Specialist"

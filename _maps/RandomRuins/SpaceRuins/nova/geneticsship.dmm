@@ -411,7 +411,7 @@
 /area/ruin/space/unpowered)
 "EL" = (
 /obj/structure/closet/crate/science,
-/obj/effect/mine/explosive/light{
+/obj/item/mine/explosive/light{
 	range_flame = 3
 	},
 /turf/open/floor/iron/white/side{

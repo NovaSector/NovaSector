@@ -17,3 +17,4 @@
 /datum/antagonist/ert/odst/leader
 	name = "Orbital Drop Shock Trooper Leader"
 	role = "Commander"
+	outfit = /datum/outfit/centcom/ert/odst/leader

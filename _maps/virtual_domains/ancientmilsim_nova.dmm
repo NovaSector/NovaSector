@@ -516,9 +516,9 @@
 /obj/item/ammo_box/magazine/c35sol_pistol/stendo,
 /obj/item/ammo_box/magazine/c35sol_pistol/stendo,
 /obj/item/ammo_box/magazine/lanca,
-/obj/item/minespawner/ancient_milsim,
-/obj/item/minespawner/ancient_milsim,
-/obj/item/minespawner/ancient_milsim,
+/obj/item/mine/explosive/light/ancient_milsim,
+/obj/item/mine/explosive/light/ancient_milsim,
+/obj/item/mine/explosive/light/ancient_milsim,
 /turf/open/floor/iron/dark,
 /area/virtual_domain/ancient_milsim/loot_camp)
 "ob" = (
@@ -799,17 +799,17 @@
 /turf/open/floor/iron,
 /area/virtual_domain/ancient_milsim/snpc_garage)
 "uM" = (
-/obj/item/minespawner/ancient_milsim,
-/obj/item/minespawner/ancient_milsim,
-/obj/item/minespawner/ancient_milsim,
-/obj/item/minespawner/ancient_milsim,
-/obj/item/minespawner/ancient_milsim,
+/obj/item/mine/explosive/light/ancient_milsim,
+/obj/item/mine/explosive/light/ancient_milsim,
+/obj/item/mine/explosive/light/ancient_milsim,
+/obj/item/mine/explosive/light/ancient_milsim,
+/obj/item/mine/explosive/light/ancient_milsim,
 /obj/structure/closet/crate/cardboard,
-/obj/item/minespawner/ancient_milsim,
-/obj/item/minespawner/ancient_milsim,
-/obj/item/minespawner/ancient_milsim,
-/obj/item/minespawner/ancient_milsim,
-/obj/item/minespawner/ancient_milsim,
+/obj/item/mine/explosive/light/ancient_milsim,
+/obj/item/mine/explosive/light/ancient_milsim,
+/obj/item/mine/explosive/light/ancient_milsim,
+/obj/item/mine/explosive/light/ancient_milsim,
+/obj/item/mine/explosive/light/ancient_milsim,
 /turf/open/floor/iron,
 /area/virtual_domain/ancient_milsim/snpc_garage)
 "uY" = (
@@ -1576,11 +1576,11 @@
 /turf/open/floor/iron/smooth_large,
 /area/virtual_domain/ancient_milsim/snpc_reward)
 "Nl" = (
-/obj/item/minespawner/ancient_milsim,
-/obj/item/minespawner/ancient_milsim,
-/obj/item/minespawner/ancient_milsim,
-/obj/item/minespawner/ancient_milsim,
-/obj/item/minespawner/ancient_milsim,
+/obj/item/mine/explosive/light/ancient_milsim,
+/obj/item/mine/explosive/light/ancient_milsim,
+/obj/item/mine/explosive/light/ancient_milsim,
+/obj/item/mine/explosive/light/ancient_milsim,
+/obj/item/mine/explosive/light/ancient_milsim,
 /obj/structure/closet/crate/cardboard,
 /turf/open/floor/iron,
 /area/virtual_domain/ancient_milsim/snpc_garage)
@@ -1768,9 +1768,9 @@
 /obj/item/ammo_box/magazine/c35sol_pistol/stendo,
 /obj/item/ammo_box/magazine/c35sol_pistol/stendo,
 /obj/item/stock_parts/matter_bin/super,
-/obj/item/minespawner/ancient_milsim,
-/obj/item/minespawner/ancient_milsim,
-/obj/item/minespawner/ancient_milsim,
+/obj/item/mine/explosive/light/ancient_milsim,
+/obj/item/mine/explosive/light/ancient_milsim,
+/obj/item/mine/explosive/light/ancient_milsim,
 /turf/open/floor/iron/dark,
 /area/virtual_domain/ancient_milsim/loot_camp)
 "RC" = (

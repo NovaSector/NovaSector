@@ -1,6 +1,7 @@
 /datum/outfit/centcom/ert/odst // ODST, Admin spawn only obviously
 	name = "ODST"
 	id = /obj/item/card/id/advanced/centcom/ert
+	id_trim = /datum/id_trim/centcom/ert/odst
 	uniform = /obj/item/clothing/under/syndicate/combat
 	glasses = /obj/item/clothing/glasses/hud/security/night
 	ears = /obj/item/radio/headset/headset_cent/alt
@@ -14,6 +15,18 @@
 		)
 	l_pocket = /obj/item/gun/energy/e_gun/mini
 	r_pocket = /obj/item/tank/internals/emergency_oxygen/double
+
+/datum/outfit/centcom/ert/odst/leader
+	name = "ODST Leader"
+	id_trim = /datum/id_trim/centcom/ert/odst/leader
+
+/// The CentCom outfit wears the first honorific, so the title shows as "Trooper Smith"
+/datum/id_trim/centcom/ert/odst
+	honorifics = list("Trooper")
+	honorific_positions = HONORIFIC_POSITION_LAST
+
+/datum/id_trim/centcom/ert/odst/leader
+	honorifics = list("Commander")
 
 /obj/item/storage/backpack/ert/odst
 	icon = 'modular_nova/master_files/icons/obj/clothing/backpacks.dmi'

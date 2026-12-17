@@ -17,6 +17,7 @@
 	belt = /obj/item/storage/belt/security/full
 	l_hand = /obj/item/gun/energy/pulse/carbine/loyalpin // if this is still bulky make it not bulky and storable on belt/back/bag/exosuit
 	id = /obj/item/card/id/advanced/centcom/ert
+	id_trim = /datum/id_trim/centcom/ert/asset_protection
 	ears = /obj/item/radio/headset/headset_cent/alt
 
 	skillchips = list(/obj/item/skillchip/disk_verifier)
@@ -43,11 +44,21 @@
 /datum/outfit/centcom/asset_protection/leader
 	name = "Asset Protection Officer"
 	head = /obj/item/clothing/head/helmet/space/beret
+	id_trim = /datum/id_trim/centcom/ert/asset_protection/leader
+
+/// The CentCom outfit wears the first honorific, so the title shows as "Specialist Rogue"
+/datum/id_trim/centcom/ert/asset_protection
+	honorifics = list("Specialist")
+	honorific_positions = HONORIFIC_POSITION_LAST
+
+/datum/id_trim/centcom/ert/asset_protection/leader
+	honorifics = list("Officer")
 
 
 /// HIGH ALERT SOLFED RERSPONSE
 /datum/outfit/solfed/grand_espatier
 	name = "SolFed Espatier Rifleman (GRAND RESPONSE)"
+	id_trim = /datum/id_trim/solfed/espatier/rifleman
 
 	uniform = /obj/item/clothing/under/solfed/marines
 	head = /obj/item/clothing/head/helmet/solfed/mk2
@@ -74,10 +85,10 @@
 		/obj/item/storage/medkit/frontier/stocked = 1,
 	)
 
-	id_trim = /datum/id_trim/solfed/espatier
 
 /datum/outfit/solfed/grand_espatier/engineer
 	name = "SolFed Espatier Engineer (GRAND RESPONSE)"
+	id_trim = /datum/id_trim/solfed/espatier/engineer
 	head = /obj/item/clothing/head/helmet/solfed/mk2/engineer
 	belt = /obj/item/storage/belt/utility/full/powertools
 	mask = /obj/item/clothing/mask/gas/welding/up
@@ -101,6 +112,7 @@
 
 /datum/outfit/solfed/grand_espatier/corpsman
 	name = "SolFed Espatier Corpsman (GRAND RESPONSE)"
+	id_trim = /datum/id_trim/solfed/espatier/corpsman
 	head = /obj/item/clothing/head/helmet/solfed/mk2/corpsman
 	ears = /obj/item/radio/headset/headset_solfed/espatier/corpsman
 	backpack_contents = list(
@@ -120,6 +132,7 @@
 
 /datum/outfit/solfed/grand_espatier/squadleader
 	name = "SolFed Espatier Squad Leader (GRAND RESPONSE)"
+	id_trim = /datum/id_trim/solfed/espatier/squad_leader
 	head = /obj/item/clothing/head/helmet/solfed/mk2/squadlead
 	ears = /obj/item/radio/headset/headset_solfed/espatier/squadleader
 
@@ -143,6 +156,7 @@
 /// REGULAR ALERT SOLFED RESPONSE (Used for events/admin shenanagins for lesser threats instead of kill everything)
 /datum/outfit/solfed/espatier
 	name = "SolFed Espatier Rifleman"
+	id_trim = /datum/id_trim/solfed/espatier/rifleman
 
 	uniform = /obj/item/clothing/under/solfed/marines
 	head = /obj/item/clothing/head/helmet/solfed
@@ -169,10 +183,10 @@
 		/obj/item/storage/medkit/frontier/stocked = 1,
 	)
 
-	id_trim = /datum/id_trim/solfed/espatier
 
 /datum/outfit/solfed/espatier/engineer
 	name = "SolFed Espatier Engineer"
+	id_trim = /datum/id_trim/solfed/espatier/engineer
 	head = /obj/item/clothing/head/helmet/solfed/engineer
 	belt = /obj/item/storage/belt/utility/full/powertools
 	mask = /obj/item/clothing/mask/gas/welding/up
@@ -196,6 +210,7 @@
 
 /datum/outfit/solfed/espatier/corpsman
 	name = "SolFed Espatier Corpsman"
+	id_trim = /datum/id_trim/solfed/espatier/corpsman
 	head = /obj/item/clothing/head/helmet/solfed/corpsman
 	ears = /obj/item/radio/headset/headset_solfed/espatier/corpsman
 	backpack_contents = list(
@@ -215,6 +230,7 @@
 
 /datum/outfit/solfed/espatier/squadleader
 	name = "SolFed Espatier Squad Leader"
+	id_trim = /datum/id_trim/solfed/espatier/squad_leader
 	head = /obj/item/clothing/head/helmet/solfed/squadlead
 	ears = /obj/item/radio/headset/headset_solfed/espatier/squadleader
 

@@ -3626,7 +3626,7 @@
 /turf/open/floor/plating/abductor2,
 /area/awaymission/mothership_astrum/halls)
 "Ys" = (
-/obj/effect/mine/explosive,
+/obj/item/mine/explosive,
 /turf/open/indestructible/hotelwood,
 /area/awaymission/mothership_astrum/deck1)
 "YE" = (

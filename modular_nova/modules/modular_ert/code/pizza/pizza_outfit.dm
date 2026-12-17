@@ -1,6 +1,7 @@
 /datum/outfit/centcom/ert/pizza //da pizza for you and me
 	name = "Pizza Delivery Boy"
 	id = /obj/item/card/id/advanced/centcom/ert
+	id_trim = /datum/id_trim/centcom/ert/pizza
 	suit = /obj/item/clothing/suit/toggle/jacket/nova/hoodie/pizza
 	glasses = /obj/item/clothing/glasses/regular/modern
 	head = /obj/item/clothing/head/soft/red
@@ -16,6 +17,7 @@
 /datum/outfit/centcom/ert/pizza/leader //da pizza for you and me
 	name = "Pizza Delivery Manager"
 	id = /obj/item/card/id/advanced/centcom/ert
+	id_trim = /datum/id_trim/centcom/ert/pizza/leader
 	suit = /obj/item/clothing/suit/pizzaleader
 	uniform = /obj/item/clothing/under/pizza
 	mask = /obj/item/clothing/mask/fakemoustache/italian
@@ -26,6 +28,14 @@
 		/obj/item/storage/box/survival,\
 		/obj/item/knife/hotknife,\
 		)
+
+/// The CentCom outfit wears the first honorific, so the title shows as "Delivery Boy Smith"
+/datum/id_trim/centcom/ert/pizza
+	honorifics = list("Delivery Boy")
+	honorific_positions = HONORIFIC_POSITION_LAST
+
+/datum/id_trim/centcom/ert/pizza/leader
+	honorifics = list("Manager")
 
 /datum/outfit/centcom/ert/pizza/pre_equip(mob/living/carbon/human/equipped_human, visualsOnly)
 	var/list/pizza_list = list(/obj/item/pizzabox/margherita, /obj/item/pizzabox/mushroom, /obj/item/pizzabox/meat, /obj/item/pizzabox/pineapple)
