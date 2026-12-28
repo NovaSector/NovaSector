@@ -22,8 +22,10 @@
 	species_cookie = /obj/item/food/meat/slab
 	coldmod = 1.5
 	heatmod = 0.67
-	bodytemp_heat_damage_limit = BODYTEMP_HEAT_LAVALAND_SAFE
-	bodytemp_cold_damage_limit = (BODYTEMP_COLD_DAMAGE_LIMIT - 10)
+	bodytemp_heat_damage_limit = /datum/species/lizard::bodytemp_heat_damage_limit
+	bodytemp_cold_damage_limit = /datum/species/lizard::bodytemp_cold_damage_limit
+	bodytemp_area_skin_modifier = /datum/species/lizard::bodytemp_area_skin_modifier
+	bodytemp_core_skin_modifier = /datum/species/lizard::bodytemp_core_skin_modifier
 	species_cookie = /obj/item/food/meat/slab
 	species_language_holder = /datum/language_holder/kobold
 	bodypart_overrides = list(
