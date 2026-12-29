@@ -46,7 +46,7 @@
 /obj/item/clothing/under/rank/cargo/qm/skirt
 	gets_cropped_on_taurs = FALSE
 
-/obj/item/clothing/under/rank/captain/skirt
+/obj/item/clothing/under/costume/captain/skirt
 	gets_cropped_on_taurs = FALSE
 
 /obj/item/clothing/under/suit/black/skirt
