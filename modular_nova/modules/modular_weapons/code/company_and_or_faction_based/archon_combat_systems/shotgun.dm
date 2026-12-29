@@ -163,7 +163,6 @@
 
 // Semi-automatic, so it can't slam fire. Racking on top of the bolt cycling itself would eject a live shell with every shot.
 /obj/item/gun/ballistic/shotgun/riot/sol/super/plus/pump_held_down(...)
-	SIGNAL_HANDLER
 	return
 
 /obj/item/gun/ballistic/shotgun/riot/sol/super/plus/setup_reskins()
