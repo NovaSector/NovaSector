@@ -27,6 +27,7 @@
 	//NOVA EDIT ADDITION
 	for (var/species_id in get_customizable_races())
 		values += GLOB.species_list[species_id]
+	values |= /datum/species/custom
 	//NOVA EDIT END
 
 	return values
@@ -44,7 +45,7 @@
 /datum/preference/choiced/species/compile_constant_data()
 	var/list/data = list()
 
-	for (var/species_id in (get_selectable_species() + get_customizable_races())) // NOVA EDIT CHANGE - ORIGINAL: for (var/species_id in get_selectable_species())
+	for (var/species_id in get_character_setup_species()) // NOVA EDIT CHANGE - ORIGINAL: for (var/species_id in get_selectable_species())
 		var/species_type = GLOB.species_list[species_id]
 		var/datum/species/species = GLOB.species_prototypes[species_type]
 
@@ -58,6 +59,7 @@
 		data[species_id]["enabled_features"] = species.get_features()
 		data[species_id]["perks"] = species.get_species_perks()
 		data[species_id]["diet"] =  species.get_species_diet()
+		data[species_id]["unlisted"] = isnull(get_selectable_species()[species_id]) && isnull(get_customizable_races()[species_id]) // NOVA EDIT ADDITION - Loadable, but not offered on the species page
 		data[species_id]["nova_stars_only"] = species.nova_stars_only // NOVA EDIT ADDITION - Veteran races
 
 	return data

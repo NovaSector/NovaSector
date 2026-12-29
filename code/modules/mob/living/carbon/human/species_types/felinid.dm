@@ -59,7 +59,7 @@
 /proc/purrbation_apply(mob/living/carbon/human/soon_to_be_felinid, silent = FALSE)
 	if(!ishuman(soon_to_be_felinid) || isfelinid(soon_to_be_felinid))
 		return
-	if(ishumanbasic(soon_to_be_felinid))
+	if(ishumanbasic(soon_to_be_felinid) && !soon_to_be_felinid.dna.species.uses_heritage) // NOVA EDIT CHANGE - Custom species keep their body - ORIGINAL: if(ishumanbasic(soon_to_be_felinid))
 		soon_to_be_felinid.set_species(/datum/species/human/felinid)
 		var/datum/species/human/felinid/cat_species = soon_to_be_felinid.dna.species
 		cat_species.original_felinid = FALSE
@@ -85,6 +85,10 @@
 		playsound(get_turf(soon_to_be_felinid), 'sound/effects/meow1.ogg', 50, TRUE, -1)
 
 /proc/purrbation_remove(mob/living/carbon/human/purrbated_human, silent = FALSE)
+	// NOVA EDIT ADDITION START - A custom species character with felinid heritage is a felinid by choice
+	if(isfelinid(purrbated_human) && purrbated_human.dna.species.uses_heritage)
+		return
+	// NOVA EDIT ADDITION END
 	if(isfelinid(purrbated_human))
 		var/datum/species/human/felinid/cat_species = purrbated_human.dna.species
 		if(cat_species.original_felinid)

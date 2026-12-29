@@ -21,16 +21,17 @@ import type {
   Marking,
   PreferencesMenuData,
   RoboticStyle,
+  ServerData,
 } from '../types';
 import { useServerPrefs } from '../useServerPrefs';
 
 /** AugmentSlot with selected augment */
-type AugmentData = AugmentSlot & {
+export type AugmentData = AugmentSlot & {
   selectedAug: AugmentItem;
 };
 
 /** All the ui_data needed to populate the columns */
-type BodypartData = AugmentData & {
+export type BodypartData = AugmentData & {
   chosen_markings: Marking[] | null;
   chosen_style: RoboticStyle | null;
   marking_choices: string[];
@@ -344,7 +345,11 @@ const Markings = (props: {
 
 // Limb augments section
 
-const BodypartAugmentSection = (props: { limb: BodypartData }) => {
+/** The augment, style and implant dropdowns of one bodypart. With `bare`, they come without their own section. */
+export const BodypartAugmentSection = (props: {
+  limb: BodypartData;
+  bare?: boolean;
+}) => {
   const { act, data } = useBackend<PreferencesMenuData>();
   const server_data = useServerPrefs()?.limbs_and_markings;
   if (!server_data) return null;
@@ -377,133 +382,133 @@ const BodypartAugmentSection = (props: { limb: BodypartData }) => {
   );
   const isTaurRestrictedLeg = !!data.taur_legs && isLegSlot(limb.slot_flag);
 
+  const controls = (
+    <Stack fill vertical>
+      {isTaurRestrictedLeg ? (
+        <LabeledDropdown
+          label="Augmentation:"
+          options={['Not available']}
+          selected="Not available"
+          displayText={'Not available'}
+          disabled
+          searchInput
+          maxItems={7}
+          onSelected={() => {}}
+        />
+      ) : (
+        <LabeledDropdown
+          label="Augmentation:"
+          options={aug_options.map((aug) => displayName(aug))}
+          selected={
+            limb.selectedAug ? displayName(limb.selectedAug) : undefined
+          }
+          displayText={
+            limb.selectedAug ? displayName(limb.selectedAug) : undefined
+          }
+          tooltip={limb.selectedAug?.extra_info}
+          searchInput
+          maxItems={7}
+          onSelected={(name) => {
+            const option = aug_options.find((aug) => displayName(aug) === name);
+            if (option?.path === limb.selectedAug?.path) return;
+            if (
+              showCost &&
+              balance - (limb.selectedAug?.cost ?? 0) + (option?.cost ?? 0) > 0
+            )
+              return;
+            act('set_bodypart_aug', {
+              slot: limb.slot,
+              augment_path: option?.path ?? null,
+            });
+          }}
+        />
+      )}
+      {limb.selectedAug?.path &&
+        limb.selectedAug?.allows_styles !== 0 &&
+        (available_styles.length <= 1 ? (
+          <LabeledDropdown
+            label="Style:"
+            options={['No available styles']}
+            selected="No available styles"
+            displayText="No available styles"
+            searchInput
+            maxItems={7}
+            disabled
+            onSelected={() => {}}
+          />
+        ) : (
+          <LabeledDropdown
+            label="Style:"
+            options={available_styles.map((style) => style.name)}
+            selected={limb.chosen_style?.name ?? 'None'}
+            displayText={limb.chosen_style?.name ?? 'None'}
+            searchInput
+            onSelected={(value) => {
+              if (value === limb.chosen_style?.name) return;
+              act('set_bodypart_aug_style', {
+                slot: limb.slot,
+                style_name: value,
+              });
+            }}
+          />
+        ))}
+      {limb.selectedAug?.allows_implants !== 0 &&
+        (limb.has_implant ? (
+          <LabeledDropdown
+            label="Implant slot:"
+            options={implant_options.map((aug) => displayName(aug))}
+            selected={
+              limb.selectedImplant
+                ? displayName(limb.selectedImplant)
+                : undefined
+            }
+            displayText={
+              limb.selectedImplant
+                ? displayName(limb.selectedImplant)
+                : undefined
+            }
+            searchInput
+            maxItems={7}
+            tooltip={limb.selectedImplant?.extra_info}
+            onSelected={(name) => {
+              const option = implant_options.find(
+                (aug) => displayName(aug) === name,
+              );
+              if (
+                showCost &&
+                balance -
+                  (limb.selectedImplant?.cost ?? 0) +
+                  (option?.cost ?? 0) >
+                  0
+              )
+                return;
+              if (option?.path === limb.selectedImplant?.path) return;
+              act('set_internal_implant_aug', {
+                internal_implant_slot: `${limb.slot} implant`,
+                augment_path: option?.path ?? null,
+              });
+            }}
+          />
+        ) : (
+          <LabeledDropdown
+            label="Implant slot:"
+            options={['None available']}
+            selected="None available"
+            displayText="None available"
+            searchInput
+            maxItems={7}
+            disabled
+            onSelected={() => {}}
+          />
+        ))}
+    </Stack>
+  );
+
+  if (props.bare) return controls;
   return (
     <div style={{ marginBottom: '1.5em' }}>
       <Section fill title={limb.slot}>
-        <Stack fill vertical>
-          {isTaurRestrictedLeg ? (
-            <LabeledDropdown
-              label="Augmentation:"
-              options={['Not available']}
-              selected="Not available"
-              displayText={'Not available'}
-              disabled
-              searchInput
-              maxItems={7}
-              onSelected={() => {}}
-            />
-          ) : (
-            <LabeledDropdown
-              label="Augmentation:"
-              options={aug_options.map((aug) => displayName(aug))}
-              selected={
-                limb.selectedAug ? displayName(limb.selectedAug) : undefined
-              }
-              displayText={
-                limb.selectedAug ? displayName(limb.selectedAug) : undefined
-              }
-              tooltip={limb.selectedAug?.extra_info}
-              searchInput
-              maxItems={7}
-              onSelected={(name) => {
-                const option = aug_options.find(
-                  (aug) => displayName(aug) === name,
-                );
-                if (option?.path === limb.selectedAug?.path) return;
-                if (
-                  showCost &&
-                  balance -
-                    (limb.selectedAug?.cost ?? 0) +
-                    (option?.cost ?? 0) >
-                    0
-                )
-                  return;
-                act('set_bodypart_aug', {
-                  slot: limb.slot,
-                  augment_path: option?.path ?? null,
-                });
-              }}
-            />
-          )}
-          {limb.selectedAug?.path &&
-            limb.selectedAug?.allows_styles !== 0 &&
-            (available_styles.length <= 1 ? (
-              <LabeledDropdown
-                label="Style:"
-                options={['No available styles']}
-                selected="No available styles"
-                displayText="No available styles"
-                searchInput
-                maxItems={7}
-                disabled
-                onSelected={() => {}}
-              />
-            ) : (
-              <LabeledDropdown
-                label="Style:"
-                options={available_styles.map((style) => style.name)}
-                selected={limb.chosen_style?.name ?? 'None'}
-                displayText={limb.chosen_style?.name ?? 'None'}
-                searchInput
-                onSelected={(value) => {
-                  if (value === limb.chosen_style?.name) return;
-                  act('set_bodypart_aug_style', {
-                    slot: limb.slot,
-                    style_name: value,
-                  });
-                }}
-              />
-            ))}
-          {limb.selectedAug?.allows_implants !== 0 &&
-            (limb.has_implant ? (
-              <LabeledDropdown
-                label="Implant slot:"
-                options={implant_options.map((aug) => displayName(aug))}
-                selected={
-                  limb.selectedImplant
-                    ? displayName(limb.selectedImplant)
-                    : undefined
-                }
-                displayText={
-                  limb.selectedImplant
-                    ? displayName(limb.selectedImplant)
-                    : undefined
-                }
-                searchInput
-                maxItems={7}
-                tooltip={limb.selectedImplant?.extra_info}
-                onSelected={(name) => {
-                  const option = implant_options.find(
-                    (aug) => displayName(aug) === name,
-                  );
-                  if (
-                    showCost &&
-                    balance -
-                      (limb.selectedImplant?.cost ?? 0) +
-                      (option?.cost ?? 0) >
-                      0
-                  )
-                    return;
-                  if (option?.path === limb.selectedImplant?.path) return;
-                  act('set_internal_implant_aug', {
-                    internal_implant_slot: `${limb.slot} implant`,
-                    augment_path: option?.path ?? null,
-                  });
-                }}
-              />
-            ) : (
-              <LabeledDropdown
-                label="Implant slot:"
-                options={['None available']}
-                selected="None available"
-                displayText="None available"
-                searchInput
-                maxItems={7}
-                disabled
-                onSelected={() => {}}
-              />
-            ))}
-        </Stack>
+        {controls}
       </Section>
     </div>
   );
@@ -691,6 +696,110 @@ const PreviewSection = (props: { id: string }) => (
   </Section>
 );
 
+/** Builds the per-column augment and marking data from the server data and the current prefs. */
+export const buildAugmentColumns = (
+  server_data: ServerData['limbs_and_markings'],
+  data: PreferencesMenuData,
+): ColumnData | null => {
+  if (!server_data?.augment_items) return null;
+
+  const species =
+    data.augment_species ?? data.character_preferences?.misc?.species ?? '';
+  const ckey = data.ckey ?? '';
+  const allowMismatched = !!data.allow_mismatched_parts;
+
+  // Filter marking choices and presets by species/mismatched parts
+  const markingChoices: Record<string, string[]> = {};
+  for (const [slot, choices] of Object.entries(
+    server_data.marking_choices ?? {},
+  )) {
+    markingChoices[slot] = filterBySpecies(
+      choices,
+      species,
+      allowMismatched,
+    ).map((choice) => choice.name);
+  }
+  const filteredMarkingPresets = filterBySpecies(
+    server_data.marking_presets ?? [],
+    species,
+    allowMismatched,
+  ).map((preset) => preset.name);
+
+  const styles = server_data.robotic_styles ?? [];
+
+  const limbs: BodypartData[] = server_data.augment_items
+    .filter(isBodypart)
+    .map((item) => {
+      const aug_options = (item.aug_options ?? []).filter((aug) =>
+        isAugAllowed(
+          aug,
+          species,
+          ckey,
+          item.slot_flag,
+          data.digi_legs,
+          data.taur_legs,
+        ),
+      );
+      const implant_options = (item.implant_options ?? []).filter((aug) =>
+        isAugAllowed(
+          aug,
+          species,
+          ckey,
+          item.slot_flag,
+          data.digi_legs,
+          data.taur_legs,
+        ),
+      );
+      const chosen_style_name = data.augment_styles?.[item.slot] ?? null;
+      const augByPath = aug_options.length
+        ? Object.fromEntries(aug_options.map((aug) => [aug.path, aug]))
+        : {};
+      const implantByPath = implant_options.length
+        ? Object.fromEntries(implant_options.map((aug) => [aug.path, aug]))
+        : {};
+      return {
+        ...item,
+        aug_options,
+        implant_options,
+        chosen_markings: (data.markings?.[item.body_zone ?? item.slot] ??
+          null) as Marking[] | null,
+        chosen_style:
+          styles.find((style) => style.name === chosen_style_name) ?? null,
+        marking_choices: markingChoices[item.body_zone ?? item.slot] ?? [],
+        selectedAug:
+          augByPath[data.augments?.[item.slot] ?? ''] ?? aug_options[0],
+        selectedImplant:
+          implantByPath[data.augments?.[`${item.slot} implant`] ?? ''] ??
+          implant_options[0] ??
+          null,
+      };
+    });
+
+  const internal_implants = server_data.augment_items.filter(isImplant);
+  const mid = Math.ceil(internal_implants.length / 2);
+
+  return {
+    left: limbs.filter(isLeft),
+    right: limbs.filter(isRight),
+    center: limbs.filter(isCenter),
+    internalImplants: {
+      left: buildInternalImplantData(
+        internal_implants.slice(0, mid),
+        data.augments ?? {},
+        species,
+        ckey,
+      ),
+      right: buildInternalImplantData(
+        internal_implants.slice(mid),
+        data.augments ?? {},
+        species,
+        ckey,
+      ),
+    },
+    filteredMarkingPresets,
+  };
+};
+
 // Root page
 
 export enum AugmentsTab {
@@ -701,12 +810,16 @@ export enum AugmentsTab {
 
 export const LimbsPage = ({
   onTabChange,
+  fixedTab,
 }: {
   onTabChange?: (tab: AugmentsTab) => void;
+  /** Shows only this tab, without the tab buttons. Used by the Body Builder. */
+  fixedTab?: AugmentsTab;
 }) => {
   const { data, act } = useBackend<PreferencesMenuData>();
   const server_data = useServerPrefs()?.limbs_and_markings;
-  const [tab, setTab] = useState<AugmentsTab>(AugmentsTab.Markings);
+  const [chosenTab, setTab] = useState<AugmentsTab>(AugmentsTab.Markings);
+  const tab = fixedTab ?? chosenTab;
   const [pendingPreset, setPendingPreset] = useState<string | null>(null);
   const hasWarnedRef = useRef(false);
 
@@ -744,104 +857,10 @@ export const LimbsPage = ({
   };
 
   // Build all column data, splitting augment_items into bodyparts and internal implants
-  const columns: ColumnData | null = useMemo(() => {
-    if (!server_data?.augment_items) return null;
-
-    const species = data.character_preferences?.misc?.species ?? '';
-    const ckey = data.ckey ?? '';
-    const allowMismatched = !!data.allow_mismatched_parts;
-
-    // Filter marking choices and presets by species/mismatched parts
-    const markingChoices: Record<string, string[]> = {};
-    for (const [slot, choices] of Object.entries(
-      server_data.marking_choices ?? {},
-    )) {
-      markingChoices[slot] = filterBySpecies(
-        choices,
-        species,
-        allowMismatched,
-      ).map((choice) => choice.name);
-    }
-    const filteredMarkingPresets = filterBySpecies(
-      server_data.marking_presets ?? [],
-      species,
-      allowMismatched,
-    ).map((preset) => preset.name);
-
-    const styles = server_data.robotic_styles ?? [];
-
-    const limbs: BodypartData[] = server_data.augment_items
-      .filter(isBodypart)
-      .map((item) => {
-        const aug_options = (item.aug_options ?? []).filter((aug) =>
-          isAugAllowed(
-            aug,
-            species,
-            ckey,
-            item.slot_flag,
-            data.digi_legs,
-            data.taur_legs,
-          ),
-        );
-        const implant_options = (item.implant_options ?? []).filter((aug) =>
-          isAugAllowed(
-            aug,
-            species,
-            ckey,
-            item.slot_flag,
-            data.digi_legs,
-            data.taur_legs,
-          ),
-        );
-        const chosen_style_name = data.augment_styles?.[item.slot] ?? null;
-        const augByPath = aug_options.length
-          ? Object.fromEntries(aug_options.map((aug) => [aug.path, aug]))
-          : {};
-        const implantByPath = implant_options.length
-          ? Object.fromEntries(implant_options.map((aug) => [aug.path, aug]))
-          : {};
-        return {
-          ...item,
-          aug_options,
-          implant_options,
-          chosen_markings: (data.markings?.[item.body_zone ?? item.slot] ??
-            null) as Marking[] | null,
-          chosen_style:
-            styles.find((style) => style.name === chosen_style_name) ?? null,
-          marking_choices: markingChoices[item.body_zone ?? item.slot] ?? [],
-          selectedAug:
-            augByPath[data.augments?.[item.slot] ?? ''] ?? aug_options[0],
-          selectedImplant:
-            implantByPath[data.augments?.[`${item.slot} implant`] ?? ''] ??
-            implant_options[0] ??
-            null,
-        };
-      });
-
-    const internal_implants = server_data.augment_items.filter(isImplant);
-    const mid = Math.ceil(internal_implants.length / 2);
-
-    return {
-      left: limbs.filter(isLeft),
-      right: limbs.filter(isRight),
-      center: limbs.filter(isCenter),
-      internalImplants: {
-        left: buildInternalImplantData(
-          internal_implants.slice(0, mid),
-          data.augments ?? {},
-          species,
-          ckey,
-        ),
-        right: buildInternalImplantData(
-          internal_implants.slice(mid),
-          data.augments ?? {},
-          species,
-          ckey,
-        ),
-      },
-      filteredMarkingPresets,
-    };
-  }, [server_data, data]);
+  const columns = useMemo(
+    () => buildAugmentColumns(server_data, data),
+    [server_data, data],
+  );
 
   const columnForTab = (
     limbs: BodypartData[],
@@ -876,43 +895,45 @@ export const LimbsPage = ({
         </div>
       )}
       <Stack fill vertical>
-        <Stack.Item>
-          <Stack>
-            <Stack.Item grow>
-              <Button
-                selected={tab === AugmentsTab.Markings}
-                onClick={() => handleTab(AugmentsTab.Markings)}
-                fluid
-                align="center"
-                fontSize="14px"
-              >
-                Markings
-              </Button>
-            </Stack.Item>
-            <Stack.Item grow>
-              <Button
-                selected={tab === AugmentsTab.BodyParts}
-                onClick={() => handleTab(AugmentsTab.BodyParts)}
-                fluid
-                align="center"
-                fontSize="14px"
-              >
-                Body Parts
-              </Button>
-            </Stack.Item>
-            <Stack.Item grow>
-              <Button
-                selected={tab === AugmentsTab.InternalImplants}
-                onClick={() => handleTab(AugmentsTab.InternalImplants)}
-                fluid
-                align="center"
-                fontSize="14px"
-              >
-                Internal Implants
-              </Button>
-            </Stack.Item>
-          </Stack>
-        </Stack.Item>
+        {fixedTab === undefined && (
+          <Stack.Item>
+            <Stack>
+              <Stack.Item grow>
+                <Button
+                  selected={tab === AugmentsTab.Markings}
+                  onClick={() => handleTab(AugmentsTab.Markings)}
+                  fluid
+                  align="center"
+                  fontSize="14px"
+                >
+                  Markings
+                </Button>
+              </Stack.Item>
+              <Stack.Item grow>
+                <Button
+                  selected={tab === AugmentsTab.BodyParts}
+                  onClick={() => handleTab(AugmentsTab.BodyParts)}
+                  fluid
+                  align="center"
+                  fontSize="14px"
+                >
+                  Body Parts
+                </Button>
+              </Stack.Item>
+              <Stack.Item grow>
+                <Button
+                  selected={tab === AugmentsTab.InternalImplants}
+                  onClick={() => handleTab(AugmentsTab.InternalImplants)}
+                  fluid
+                  align="center"
+                  fontSize="14px"
+                >
+                  Internal Implants
+                </Button>
+              </Stack.Item>
+            </Stack>
+          </Stack.Item>
+        )}
         <Stack.Item grow>
           <Stack fill>
             {/* Left column */}

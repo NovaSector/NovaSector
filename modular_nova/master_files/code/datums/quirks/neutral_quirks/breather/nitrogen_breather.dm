@@ -7,6 +7,7 @@
 	lose_text = span_danger("You suddenly feel like you aren't bound to nitrogen anymore.")
 	value = 0
 	breathing_tank = /obj/item/tank/internals/nitrogen/belt/full
+	survival_box_tank = /obj/item/tank/internals/nitrogen/belt/emergency
 	breath_type = "nitrogen"
 
 /datum/quirk/item_quirk/breather/nitrogen_breather/is_species_appropriate(datum/species/mob_species)

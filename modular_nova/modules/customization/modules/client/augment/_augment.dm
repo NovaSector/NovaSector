@@ -31,3 +31,7 @@
 
 /datum/augment_item/proc/apply(mob/living/carbon/human/H, character_setup = FALSE, datum/preferences/prefs)
 	return
+
+/// The key this augment is stored under in `/datum/preferences/var/augments`. Only one augment can use each key.
+/datum/augment_item/proc/get_pref_slot()
+	return slot

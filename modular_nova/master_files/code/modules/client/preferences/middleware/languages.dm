@@ -57,8 +57,7 @@
 	var/list/data = list()
 
 	var/max_languages = preferences.all_quirks.Find(TRAIT_LINGUIST) ? MAX_LANGUAGES_LINGUIST : MAX_LANGUAGES_NORMAL
-	var/datum/species/species_type = preferences.read_preference(/datum/preference/choiced/species)
-	var/datum/species/species = GLOB.species_prototypes[species_type]
+	var/datum/species/species = preferences.get_identity_species()
 	var/datum/language_holder/lang_holder = GLOB.prototype_language_holders[species.species_language_holder]
 	if(!preferences.languages || !preferences.languages.len || (preferences.languages && preferences.languages.len > max_languages)) // Too many languages, or no languages.
 		preferences.languages = list()

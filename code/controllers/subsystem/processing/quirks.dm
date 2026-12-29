@@ -49,7 +49,7 @@ GLOBAL_LIST_INIT_TYPED(quirk_blacklist, /list/datum/quirk, list(
 	list(/datum/quirk/unblinking, /datum/quirk/item_quirk/fluoride_stare),
 	list(/datum/quirk/poor_aim, /datum/quirk/nervous_aim),
 	// NOVA EDIT ADDITION END
-))
+) + generate_heritage_conflicts()) // NOVA EDIT CHANGE - Heritage quirks - ORIGINAL: ))
 
 GLOBAL_LIST_INIT(quirk_string_blacklist, generate_quirk_string_blacklist())
 
@@ -204,6 +204,10 @@ PROCESSING_SUBSYSTEM_DEF(quirks)
 		user.remove_quirk(quirk.type) //these quirks are objects
 
 	for(var/datum/quirk/quirk as anything in quirks_to_add)
+		// NOVA EDIT ADDITION START
+		if(ispath(quirks[quirk], /datum/quirk/heritage))
+			continue
+		// NOVA EDIT ADDITION END
 		user.add_quirk(quirks[quirk]) //these are typepaths converted from string
 
 /// Takes a list of quirk names and returns a new list of quirks that would

@@ -15,14 +15,38 @@
 	*/
 	var/list/species_quirks
 
+/mob/living/carbon/human/dummy
+	/// Whether quirks give this preview dummy their items.
+	var/show_quirk_items = FALSE
+
 ///An implementation of [/datum/quirk/item_quirk/proc/give_item_to_holder] usable on any quirk.
 /datum/quirk/proc/give_item_to_holder_nova(obj/item/quirk_item, list/valid_slots, flavour_text = null, default_location = "at your feet", notify_player = FALSE)
+	if(isdummy(quirk_holder))
+		if(!ispath(quirk_item))
+			qdel(quirk_item)
+		return
 	if(ispath(quirk_item))
 		quirk_item = new quirk_item(get_turf(quirk_holder))
 	var/mob/living/carbon/human/human_holder = quirk_holder
 	var/where = human_holder.equip_in_one_of_slots(quirk_item, valid_slots, qdel_on_fail = FALSE, indirect_action = TRUE) || default_location
 	if(notify_player)
 		to_chat(quirk_holder, span_boldnotice("You have \a [quirk_item] [where]. [flavour_text]"))
+
+//Only give quirk-based items to preview dummies that show them.
+/datum/quirk/item_quirk/give_item_to_holder(obj/item/quirk_item, list/valid_slots, flavour_text = null, default_location = "at your feet", notify_player = FALSE)
+	if(!isdummy(quirk_holder))
+		return ..()
+	var/mob/living/carbon/human/dummy/preview_dummy = quirk_holder
+	if(!preview_dummy.show_quirk_items)
+		if(!ispath(quirk_item))
+			qdel(quirk_item)
+		return
+	if(ispath(quirk_item))
+		quirk_item = new quirk_item(get_turf(quirk_holder))
+	. = ..(quirk_item, valid_slots, flavour_text, default_location, notify_player)
+	// The preview only cleans up what the dummy is carrying
+	if(get(quirk_item, /mob/living/carbon/human/dummy) != preview_dummy)
+		qdel(quirk_item)
 
 /**
  * NovaSector override to add the quirk to a new quirk_holder.

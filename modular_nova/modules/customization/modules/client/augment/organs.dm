@@ -24,10 +24,14 @@
 	if(character_setup && !is_visible)
 		return
 
-	var/obj/item/organ/organ_path = path // cast this to an organ so we can get the slot from it using initial()
-	var/obj/item/organ/new_organ = new path()
+	var/obj/item/organ/organ_path = get_organ_path(prefs) // cast this to an organ so we can get the slot from it using initial()
+	var/obj/item/organ/new_organ = new organ_path()
 	new_organ.copy_traits_from(human_holder.get_organ_slot(initial(organ_path.slot)))
 	new_organ.Insert(human_holder, special = TRUE, movement_flags = DELETE_IF_REPLACED)
+
+/// Returns the organ type this augment gives to a character with these preferences.
+/datum/augment_item/organ/proc/get_organ_path(datum/preferences/prefs)
+	return path
 
 //BRAINS
 /datum/augment_item/organ/brain
@@ -139,9 +143,9 @@
 	name = "Lithovore Stomach"
 	path = /obj/item/organ/stomach/lithovore
 
-/datum/augment_item/organ/stomach/lithovore/apply(mob/living/carbon/human/H, character_setup = FALSE, datum/preferences/prefs)
+/datum/augment_item/organ/stomach/lithovore/get_organ_path(datum/preferences/prefs)
 	if(prefs && ("Oversized" in prefs.all_quirks))
-		path = /obj/item/organ/stomach/lithovore/oversized
+		return /obj/item/organ/stomach/lithovore/oversized
 	return ..()
 
 //EYES

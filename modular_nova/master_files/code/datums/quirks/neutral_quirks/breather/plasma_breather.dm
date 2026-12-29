@@ -7,6 +7,7 @@
 	icon = FA_ICON_FIRE_FLAME_SIMPLE
 	value = 0
 	breathing_tank = /obj/item/tank/internals/plasmaman/belt/full
+	survival_box_tank = /obj/item/tank/internals/plasmaman/belt
 	breath_type = "plasma"
 
 /datum/quirk/item_quirk/breather/plasma_breather/is_species_appropriate(datum/species/mob_species)

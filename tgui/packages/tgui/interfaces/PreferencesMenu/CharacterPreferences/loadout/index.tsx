@@ -461,13 +461,24 @@ function LoadoutPreviewSection() {
       fill
       title="Preview"
       buttons={
-        <Button.Checkbox
-          align="center"
-          checked={data.job_clothes}
-          onClick={() => act('toggle_job_clothes')}
-        >
-          Job Clothes
-        </Button.Checkbox>
+        // NOVA EDIT CHANGE START - Quirk item preview toggle - ORIGINAL: just the Job Clothes checkbox
+        <>
+          <Button.Checkbox
+            align="center"
+            checked={data.job_clothes}
+            onClick={() => act('toggle_job_clothes')}
+          >
+            Job Clothes
+          </Button.Checkbox>
+          <Button
+            icon="glasses"
+            selected={!!data.show_quirk_items}
+            tooltip="Show Quirk Items"
+            tooltipPosition="top"
+            onClick={() => act('toggle_quirk_items')}
+          />
+        </>
+        // NOVA EDIT CHANGE END
       }
     >
       <Stack vertical fill>

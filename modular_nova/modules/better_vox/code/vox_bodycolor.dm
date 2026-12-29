@@ -16,7 +16,10 @@
 
 	var/species_type = preferences.read_preference(/datum/preference/choiced/species)
 
-	return species_type == /datum/species/vox_primalis
+	if(species_type == /datum/species/vox_primalis)
+		return TRUE
+	var/datum/species_preset/preset = preferences.get_active_preset()
+	return preset?.legacy_species_type == /datum/species/vox_primalis
 
 /datum/preference/choiced/vox_bodycolor/apply_to_human(mob/living/carbon/human/target, value)
 	target.dna.features["vox_bodycolor"] = value

@@ -65,6 +65,7 @@ export type Species = {
   enabled_features: string[];
 
   nova_stars_only: boolean; // NOVA EDIT - Nova star quirks
+  unlisted?: BooleanLike; // NOVA EDIT ADDITION - Loadable, but only listed for characters who already have it
 
   perks: {
     positive: Perk[];
@@ -108,6 +109,7 @@ export type Quirk = {
   customization_options?: string[];
   nova_stars_only: boolean; // NOVA EDIT ADDITION - Nova star quirks
   erp_quirk: boolean; // NOVA EDIT ADDITION - Purple ERP quirks
+  heritage_quirk: boolean; // NOVA EDIT ADDITION - Heritage quirks
 };
 
 // NOVA EDIT ADDITION START
@@ -272,6 +274,7 @@ export type PreferencesMenuData = {
   // NOVA EDIT ADDITION START
   preview_options: string[];
   preview_selection: string;
+  show_quirk_items: BooleanLike;
 
   erp_pref: BooleanLike;
   erp_belly_pref: BooleanLike;
@@ -283,8 +286,12 @@ export type PreferencesMenuData = {
   augment_styles: Record<string, string>;
 
   allow_mismatched_parts: BooleanLike;
+  /** Species id augments are checked against: a custom species character's preset species. */
+  augment_species?: string;
   digi_legs: BooleanLike;
   taur_legs: BooleanLike;
+
+  body_builder?: BodyBuilderData;
 
   selected_languages: Language[];
   unselected_languages: Language[];
@@ -345,6 +352,66 @@ export type ServerData = {
     marking_choices: Record<string, MarkingChoice[]>;
     marking_presets: MarkingPreset[];
   };
+  body_builder?: {
+    zones: BodyBuilderZone[];
+    presets: BodyBuilderPreset[];
+    heritage: BodyBuilderHeritage[];
+    /** Augment paths that the limb pickers already offer */
+    species_limb_augments: string[];
+  };
   // NOVA EDIT ADDITION END
   [otherKey: string]: unknown;
 };
+
+// NOVA EDIT ADDITION START - Body Builder
+export type BodyBuilderLimbStyle = {
+  name: string;
+  brute: number;
+  burn: number;
+  supports_digi: BooleanLike;
+};
+
+export type BodyBuilderZone = {
+  zone: string;
+  name: string;
+  savefile_key: string;
+  styles: BodyBuilderLimbStyle[];
+};
+
+export type BodyBuilderPreset = {
+  id: string;
+  name: string;
+  frame_locked: BooleanLike;
+};
+
+export type BodyBuilderHeritage = {
+  name: string;
+  /** The quirk's key in quirk_info and selected_quirks */
+  key: string;
+  category: 'Diet' | 'Biology';
+};
+
+export type BodyBuilderFoodTastes = {
+  liked: string[];
+  disliked: string[];
+  toxic: string[];
+  source: string;
+  /** Set when custom food preferences are on but break the rules, so the tongue's are used. */
+  warning?: string;
+};
+
+export type BodyBuilderData = {
+  enabled: BooleanLike;
+  is_custom?: BooleanLike;
+  custom_species_id?: string;
+  limb_styles?: Record<string, string>;
+  digitigrade?: BooleanLike;
+  uses_skin_tone?: BooleanLike;
+  preset?: string;
+  frame_broken?: BooleanLike;
+  heritage_quirks?: string[];
+  custom_food?: BooleanLike;
+  food_allowed?: BooleanLike;
+  food_tastes?: BodyBuilderFoodTastes;
+};
+// NOVA EDIT ADDITION END
