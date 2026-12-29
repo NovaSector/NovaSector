@@ -297,7 +297,7 @@
 	if(!casing)
 		return FALSE
 
-	if(!casing.fire_casing(target_atom, current_user, params, 0, suppressed, null, spread, src))// Actually firing the gun.
+	if(!casing.fire_casing(target_atom, current_user, params = params, quiet = suppressed, zone_override = null, spread = spread, fired_from = src))// Actually firing the gun.
 		return
 
 	COOLDOWN_START(src, trigger_cooldown, fire_delay)

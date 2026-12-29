@@ -106,10 +106,8 @@
 
 			return TRUE
 		if("PRG_contract_abort")
-			var/contract_id = uplink_computer.opfor_data.contractor_hub.current_contract.id // NOVA EDIT CHANGE - ORIGINAL: var/contract_id = traitor_data.uplink_handler.contractor_hub.current_contract.id
-
-			uplink_computer.opfor_data.contractor_hub.current_contract = null // NOVA EDIT CHANGE - ORIGINAL: traitor_data.uplink_handler.contractor_hub.current_contract = null
-			uplink_computer.opfor_data.contractor_hub.assigned_contracts[contract_id].status = CONTRACT_STATUS_ABORTED // NOVA EDIT CHANGE - ORIGINAL: traitor_data.uplink_handler.contractor_hub.assigned_contracts[contract_id].status = CONTRACT_STATUS_ABORTED
+			var/datum/contractor_hub/hub = uplink_computer.opfor_data.contractor_hub // NOVA EDIT CHANGE - ORIGINAL: var/datum/contractor_hub/hub = traitor_data.uplink_handler.contractor_hub
+			hub.abort_contract(hub.current_contract)
 
 			program_open_overlay = "contractor-contractlist"
 

@@ -92,6 +92,28 @@
 		chambered.variance = initial(chambered.variance) * 0.7
 	return ..()
 
+/// Slam firing sets our fire delay based on its initial value, which would lift the barrel charger's firerate limit. This puts it back.
+/obj/item/gun/ballistic/shotgun/riot/sol/super/proc/restore_amped_fire_delay()
+	var/datum/component/gun_booster/booster_component = GetComponent(/datum/component/gun_booster)
+	if(booster_component?.amped)
+		fire_delay = booster_component.amped_fire_delay
+
+/obj/item/gun/ballistic/shotgun/riot/sol/super/pump_held_down(...)
+	. = ..()
+	restore_amped_fire_delay()
+
+/obj/item/gun/ballistic/shotgun/riot/sol/super/pump_released(...)
+	. = ..()
+	restore_amped_fire_delay()
+
+/obj/item/gun/ballistic/shotgun/riot/sol/super/dropped(mob/user, silent)
+	. = ..()
+	restore_amped_fire_delay()
+
+/obj/item/gun/ballistic/shotgun/riot/sol/super/shoot_live_shot(mob/living/user, pointblank = 0, atom/pbtarget = null, message = 1)
+	. = ..()
+	restore_amped_fire_delay()
+
 /datum/action/item_action/booster/sol_super
 	button_icon = 'modular_nova/modules/modular_weapons/icons/obj/company_and_or_faction_based/archon_combat_systems/parts_kits.dmi'
 	button_icon_state = "sol_super_action"
@@ -138,6 +160,10 @@
 	semi_auto = TRUE
 	casing_ejector = TRUE
 	projectile_damage_multiplier = 1.35
+
+// Semi-automatic, so it can't slam fire. Racking on top of the bolt cycling itself would eject a live shell with every shot.
+/obj/item/gun/ballistic/shotgun/riot/sol/super/plus/pump_held_down(...)
+	return
 
 /obj/item/gun/ballistic/shotgun/riot/sol/super/plus/setup_reskins()
 	AddComponent(/datum/component/reskinable_item, /datum/atom_skin/kasuar_shotgun)

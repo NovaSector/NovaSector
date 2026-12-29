@@ -776,7 +776,7 @@
 
 	our_projectile.wound_bonus += turret_wound_bonus
 	our_projectile.exposed_wound_bonus += turret_wound_bonus
-	casing.fire_casing(target, src, null, null, null, BODY_ZONE_CHEST, 0, src)
+	casing.fire_casing(target, src, params = null, quiet = FALSE, zone_override = BODY_ZONE_CHEST, spread = 0, fired_from = src)
 	play_fire_sound(casing)
 
 
